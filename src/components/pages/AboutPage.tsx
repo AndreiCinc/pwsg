@@ -38,7 +38,7 @@ export default function Despre() {
                 Suntem <span className="whitespace-nowrap">PWSG Group,</span> din <span className="whitespace-nowrap">Cluj-Napoca</span>
               </h1>
               <p className="t-lead text-muted-foreground mb-5">
-                Facem curățenie, administrăm locuințe în regim hotelier, spălăm lenjerii și textile, îngrijim curți și deszăpezim.
+                <Text>PWSG Group face curățenie, administrează locuințe în regim hotelier, spală lenjerii și textile, îngrijește curți și deszăpezește, în Cluj-Napoca și împrejurimi.</Text>
               </p>
               <p className="text-muted-foreground leading-relaxed mb-8">
                 <Text>Am pornit cu două servicii și le-am adăugat pe celelalte când ni le-au cerut clienții.</Text>

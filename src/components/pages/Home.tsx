@@ -1,9 +1,12 @@
 import Footer from '@/components/Footer';
 import Text from '@/components/Text';
 import Header from '@/components/Header';
+import AreaMap from '@/components/AreaMap';
+import FaqList from '@/components/FaqList';
 import PhoneStrip from '@/components/PhoneStrip';
+import RequestBuilder from '@/components/RequestBuilder';
 import ServiceArt from '@/components/ServiceArt';
-import { quoteLink } from '@/lib/contact';
+import { AREA_TEXT, quoteLink } from '@/lib/contact';
 import { SERVICES } from '@/lib/services';
 import { ArrowUpRight, Star } from 'lucide-react';
 import { Link } from 'react-router';
@@ -20,6 +23,14 @@ const promises = [
   { title: 'Oameni verificați', desc: 'Știm pe cine trimitem la tine acasă.' },
 ];
 
+const faqs = [
+  { q: 'Ce servicii oferă PWSG Group?', a: 'Cinci: curățenie, administrare în regim hotelier, spălătorie pentru lenjerii și textile, amenajări de spații verzi și deszăpezire. Poți alege unul singur sau mai multe.' },
+  { q: 'În ce zone lucrați?', a: `${AREA_TEXT} Când ceri oferta, spune-ne și unde e locul.` },
+  { q: 'Lucrați și cu firme?', a: 'Da. Lucrăm pentru locuințe, birouri, magazine, hale și cazări.' },
+  { q: 'Cum cer o ofertă?', a: 'Sună la numărul serviciului, scrie-ne pe WhatsApp sau completează formularul. Spune-ne ce ai de făcut, unde și cam cât de mare e locul. Câteva poze ajută mult.' },
+  { q: 'Cât costă?', a: 'Prețul depinde de serviciu, de suprafață și de cât e de lucru. Îți spunem ce include oferta și cât costă înainte să ne apucăm.' },
+];
+
 // Se completează doar cu recenzii reale, cu sursa lor; cât timp lista e goală, secțiunea nu apare.
 const testimonials: { text: string; name: string; source: string; rating: number }[] = [];
 
@@ -31,11 +42,11 @@ export default function Home() {
         <section className="bg-background">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-6 lg:pt-8 pb-8">
             <h1 className="t-hero text-primary">
-              De la praf la zăpadă, <span className="text-accent block">ne ocupăm noi.</span>
+              Casa și curtea ta, <span className="text-accent block">pe mâini bune.</span>
             </h1>
             <div className="mt-8 flex flex-col lg:flex-row lg:items-end justify-between gap-8">
               <p className="t-lead text-muted-foreground max-w-2xl">
-                <Text>Curățenie, administrare în regim hotelier, spălătorie, spații verzi și deszăpezire în Cluj-Napoca. Ne spui ce ai de făcut și ne apucăm de treabă.</Text>
+                <Text>Curățenie, administrare în regim hotelier, spălătorie, spații verzi și deszăpezire în Cluj-Napoca și împrejurimi. Ne spui ce ai de făcut și ne apucăm de treabă.</Text>
               </p>
               <Link to={quoteLink()} className="btn-primary flex-shrink-0 self-start lg:self-auto">Cere o ofertă <ArrowUpRight className="w-4 h-4" /></Link>
             </div>
@@ -66,6 +77,8 @@ export default function Home() {
           </nav>
         </section>
 
+        <RequestBuilder />
+
         <section className="bg-primary text-white py-20 lg:py-28">
           <div className="max-w-7xl mx-auto px-4 sm:px-6">
             <h2 className="t-h2 max-w-3xl">Trei pași și scapi de o grijă.</h2>
@@ -92,6 +105,15 @@ export default function Home() {
                 </div>
               ))}
             </dl>
+          </div>
+        </section>
+
+        <AreaMap />
+
+        <section className="bg-white py-20 lg:py-28">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-2 gap-12">
+            <h2 className="t-h2 text-primary">Întrebări frecvente</h2>
+            <FaqList items={faqs} />
           </div>
         </section>
 

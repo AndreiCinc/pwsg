@@ -16,7 +16,7 @@ export default function ServicesPage() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 page-top">
             <h1 className="t-h1 text-primary max-w-4xl">Servicii pentru casă, birou și curte</h1>
             <p className="t-lead text-muted-foreground mt-6 max-w-2xl">
-              <Text>Lucrăm în Cluj-Napoca. Vezi mai jos ce include fiecare serviciu, iar dacă nu găsești ce cauți, întreabă-ne.</Text>
+              <Text>PWSG Group lucrează pentru locuințe și firme din Cluj-Napoca și împrejurimi. Vezi ce include fiecare serviciu, iar dacă nu găsești ce cauți, întreabă-ne.</Text>
             </p>
           </div>
         </section>
@@ -34,7 +34,7 @@ export default function ServicesPage() {
                   </h2>
                   <p className="text-muted-foreground leading-relaxed mt-4 mb-6 max-w-2xl"><Text>{service.desc}</Text></p>
                   <div className="flex flex-wrap items-center gap-3">
-                    <Link to={service.path} className="btn-primary">Vezi ce include <ArrowUpRight className="w-4 h-4" /></Link>
+                    <Link to={service.path} className="btn-primary">{service.featuresTitle} <ArrowUpRight className="w-4 h-4" /></Link>
                     <a href={service.phone.href} className="btn-outline">{service.phone.display}</a>
                   </div>
                 </div>

@@ -10,8 +10,14 @@ export const PHONE_LIST = Object.values(PHONES);
 export const EMAIL = 'contact@pwsg-group.ro';
 export const STREET = 'Str. Bulgarilor 10';
 export const CITY = 'Cluj-Napoca';
+/** Zona în care lucrăm, spusă general. */
+export const AREA = `${CITY} și împrejurimi`;
+/** Exemple de localități din jur. Lista nu e completă, de aceea textul spune „de exemplu”. */
+export const NEARBY = ['Florești', 'Baciu', 'Dezmir', 'Apahida', 'Sânnicoară', 'Feleacu', 'Chinteni', 'Gilău'];
+export const AREA_TEXT = `Lucrăm în ${CITY}, inclusiv în cartierele de la margine, ca Borhanci, și în împrejurimi: de exemplu ${NEARBY.slice(0, -1).join(', ')} sau ${NEARBY[NEARBY.length - 1]}.`;
 export const ADDRESS = `${STREET}, ${CITY}`;
-export const WHATSAPP_URL = `https://wa.me/40747075974?text=${encodeURIComponent('Bună! Aș vrea o ofertă pentru: ')}`;
+export const whatsappLink = (message: string, phone = '40747075974') => `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+export const WHATSAPP_URL = whatsappLink('Bună! Aș vrea o ofertă pentru: ');
 
 /** Link către formular, cu serviciul deja ales. */
 export const quoteLink = (serviceId?: string) => `/contact${serviceId ? `?serviciu=${serviceId}` : ''}#formular`;
@@ -39,4 +45,3 @@ export const COMPANY = {
 export const ANPC_URL = 'https://www.anpc.ro/';
 // Ordinul ANPC 449/2022, modificat prin Ordinul 270/2026: pictograma de 250x50 px cu link la platforma SAL.
 export const SAL_URL = 'https://reclamatiisal.anpc.ro/';
-export const SAL_PICTOGRAM = 'https://www.anpc.ro/download/sal/SAL-PICTOGRAMA.png';

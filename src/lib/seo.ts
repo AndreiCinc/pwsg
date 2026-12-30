@@ -1,7 +1,9 @@
-import { CITY, EMAIL, PHONE_LIST, STREET } from '@/lib/contact';
+import { CITY, COMPANY, NEARBY, EMAIL, PHONE_LIST, STREET } from '@/lib/contact';
 import { logoImage, SERVICES, wixImage } from '@/lib/services';
 
 export const SITE_NAME = 'PWSG Group';
+
+const AREA_SERVED = [{ '@type': 'City', name: CITY }, { '@type': 'AdministrativeArea', name: 'Zona metropolitană Cluj' }, ...NEARBY.map((name) => ({ '@type': 'Place', name: `${name}, Cluj` }))];
 
 interface PageMeta { title: string; description: string }
 
@@ -9,35 +11,35 @@ interface PageMeta { title: string; description: string }
 export const PAGE_META: Record<string, PageMeta> = {
   '/': {
     title: 'Curățenie și servicii pentru proprietăți în Cluj | PWSG Group',
-    description: 'Curățenie, administrare în regim hotelier, spălătorie, spații verzi și deszăpezire în Cluj-Napoca. Spune-ne ce ai de făcut și cere o ofertă.',
+    description: 'Curățenie, administrare în regim hotelier, spălătorie, spații verzi și deszăpezire în Cluj-Napoca, Florești, Baciu și împrejurimi. Cere o ofertă.',
   },
   '/servicii': {
     title: 'Servicii pentru casă, birou și curte în Cluj | PWSG Group',
-    description: 'Curățenie, administrare în regim hotelier, spălătorie, spații verzi și deszăpezire în Cluj-Napoca. Vezi ce include fiecare serviciu.',
+    description: 'Curățenie, administrare în regim hotelier, spălătorie, spații verzi și deszăpezire în Cluj-Napoca, Florești, Baciu și împrejurimi. Vezi ce include fiecare serviciu.',
   },
   '/servicii/curatenie': {
-    title: 'Firmă de curățenie în Cluj-Napoca | PWSG Group',
-    description: 'Curățenie generală, de întreținere și după renovare pentru locuințe, birouri și spații comerciale în Cluj-Napoca. Cere o ofertă.',
+    title: 'Firmă de curățenie Cluj: apartamente și birouri | PWSG Group',
+    description: 'Curățenie generală, la domiciliu, la birou și după renovare, în Cluj-Napoca, Florești, Baciu și împrejurimi. Spune-ne suprafața și cere un preț.',
   },
   '/admin-airbnb': {
-    title: 'Administrare Airbnb și Booking în Cluj | PWSG Group',
-    description: 'Administrare apartamente în regim hotelier în Cluj-Napoca: anunț, rezervări, oaspeți, check-in și curățenie. Cere o estimare pentru locuința ta.',
+    title: 'Administrare apartamente în regim hotelier Cluj | PWSG Group',
+    description: 'Administrare pentru Airbnb și Booking în Cluj-Napoca: anunț, rezervări, oaspeți, check-in și curățenie. Cere o estimare pentru locuința ta.',
   },
   '/servicii/spalatorie': {
-    title: 'Spălătorie lenjerii și textile în Cluj | PWSG Group',
-    description: 'Spălare, uscare și călcare pentru lenjerii, prosoape, perdele și alte textile în Cluj-Napoca, pentru persoane fizice și firme. Cere o ofertă.',
+    title: 'Spălătorie lenjerii, prosoape și textile Cluj | PWSG Group',
+    description: 'Spălăm și călcăm lenjerii, prosoape și perdele în Cluj-Napoca, pentru acasă, pensiuni, saloane și restaurante. Cere o ofertă.',
   },
   '/servicii/spatii-verzi': {
-    title: 'Amenajări spații verzi în Cluj-Napoca | PWSG Group',
-    description: 'Tuns gazon, tundere arbori și gard viu, amenajări peisagistice și sisteme de irigare în Cluj-Napoca. Cere o ofertă.',
+    title: 'Spații verzi Cluj: tuns gazon, grădini, irigații | PWSG Group',
+    description: 'Tuns gazon, tundere arbori și gard viu, amenajări peisagistice și sisteme de irigare în Cluj-Napoca, Florești, Baciu și împrejurimi. Cere o ofertă.',
   },
   '/servicii/deszapezire': {
-    title: 'Deszăpezire în Cluj-Napoca | PWSG Group',
-    description: 'Deszăpezire pentru alei, parcări și curți în Cluj-Napoca, la cerere sau cu contract pe sezon. Cere o ofertă.',
+    title: 'Firmă de deszăpezire Cluj, cu sau fără contract | PWSG Group',
+    description: 'Servicii de deszăpezire pentru alei, parcări și curți în Cluj-Napoca, Florești, Baciu și împrejurimi, la cerere sau cu contract pe sezon. Cere o ofertă.',
   },
   '/despre': {
     title: 'Despre noi, o firmă din Cluj-Napoca | PWSG Group',
-    description: 'Am pornit în Cluj-Napoca cu două servicii, curățenie și spații verzi. Azi facem cinci. Vezi cum am ajuns aici și cum lucrăm.',
+    description: 'PWSG Group a pornit în Cluj-Napoca cu două servicii, curățenie și spații verzi. Azi facem cinci. Vezi cum am ajuns aici și la ce ținem.',
   },
   '/contact': {
     title: 'Contact și cereri de ofertă în Cluj | PWSG Group',
@@ -101,21 +103,32 @@ export function buildSeoTags(path: string, origin: string, wixTags: SeoTag[]): S
 
   const businessId = `${origin}/#firma`;
   const schemas: SeoTag[] = [];
-  if (path === '/' || path === '/contact') {
+  if (path === '/' || path === '/contact' || path === '/despre') {
     schemas.push(jsonLd({
       '@type': 'LocalBusiness',
       '@id': businessId,
       name: SITE_NAME,
+      legalName: COMPANY.legalName,
+      taxID: COMPANY.cui,
+      description: PAGE_META['/'].description,
       url: `${origin}/`,
       email: EMAIL,
       telephone: PHONE_LIST[0].href.replace('tel:', ''),
       image,
       logo: logoImage(512),
       address: { '@type': 'PostalAddress', streetAddress: STREET, addressLocality: CITY, addressRegion: 'Cluj', addressCountry: 'RO' },
-      areaServed: { '@type': 'City', name: CITY },
+      areaServed: AREA_SERVED,
       contactPoint: PHONE_LIST.map(({ label, href }) => ({
         '@type': 'ContactPoint', contactType: label, telephone: href.replace('tel:', ''), availableLanguage: 'ro',
       })),
+      hasOfferCatalog: {
+        '@type': 'OfferCatalog',
+        name: 'Servicii PWSG Group',
+        itemListElement: SERVICES.map((s) => ({
+          '@type': 'Offer',
+          itemOffered: { '@type': 'Service', name: s.title, description: s.short, url: origin + s.path },
+        })),
+      },
     }));
   }
   if (path === '/') {
@@ -128,7 +141,7 @@ export function buildSeoTags(path: string, origin: string, wixTags: SeoTag[]): S
       serviceType: service.title,
       description: service.desc,
       url,
-      areaServed: { '@type': 'City', name: CITY },
+      areaServed: AREA_SERVED,
       provider: { '@type': 'LocalBusiness', '@id': businessId, name: SITE_NAME, url: `${origin}/` },
     }));
     schemas.push(jsonLd({

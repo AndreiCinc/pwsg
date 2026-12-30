@@ -1,8 +1,8 @@
 import { Link } from 'react-router';
 import { Mail, MapPin, Phone } from 'lucide-react';
 import Logo from '@/components/Logo';
-import { Image } from '@/components/ui/image';
-import { ADDRESS, ANPC_URL, EMAIL, PHONE_LIST, SAL_PICTOGRAM, SAL_URL } from '@/lib/contact';
+import salPictogram from '@/assets/anpc-sal.png?url';
+import { ADDRESS, ANPC_URL, EMAIL, PHONE_LIST, SAL_URL } from '@/lib/contact';
 import { SERVICES } from '@/lib/services';
 
 const quickLinks = [
@@ -23,7 +23,7 @@ export default function Footer() {
           <div>
             <Logo light />
             <p className="text-sm text-white/75 mt-4 leading-relaxed">
-              Avem grijă de case, birouri și curți din Cluj-Napoca.
+              Avem grijă de case, birouri și curți din Cluj-Napoca și împrejurimi.
             </p>
           </div>
 
@@ -72,7 +72,7 @@ export default function Footer() {
         <div className="border-t border-white/10 mt-12 pt-8 flex flex-col md:flex-row md:items-center justify-between gap-6 text-sm">
           <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
             <a href={SAL_URL} target="_blank" rel="noopener noreferrer" className="block">
-              <Image src={SAL_PICTOGRAM} alt="ANPC: soluționarea alternativă a litigiilor (SAL)" width={250} height={50} loading="lazy" className="w-[250px] h-[50px] object-contain object-left" />
+              <img src={salPictogram} alt="ANPC: soluționarea alternativă a litigiilor (SAL)" width={250} height={50} loading="lazy" className="w-[250px] h-[50px] object-contain object-left" />
             </a>
             <a href={ANPC_URL} target="_blank" rel="noopener noreferrer" className="inline-block py-1.5 text-white underline underline-offset-4 hover:text-lime transition-colors duration-300">
               ANPC, protecția consumatorilor

@@ -63,7 +63,7 @@ export default function Contact() {
             
             <h1 className="t-h1 mb-6" style={{ color: '#12372A' }}>Hai să vorbim</h1>
             <p className="t-lead text-muted-foreground">
-              <Text>Spune-ne ce ai nevoie și unde. Revenim cu întrebări sau direct cu o ofertă.</Text>
+              <Text>Lucrăm în Cluj-Napoca și împrejurimi. Spune-ne de ce ai nevoie și unde și revenim cu întrebări sau direct cu o ofertă.</Text>
             </p>
           </div>
         </section>

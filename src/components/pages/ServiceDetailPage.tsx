@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import Text from '@/components/Text';
+import FaqList from '@/components/FaqList';
 import ServiceArt from '@/components/ServiceArt';
 import NotFoundPage from '@/components/pages/NotFoundPage';
 import { quoteLink } from '@/lib/contact';
@@ -41,7 +42,7 @@ export default function ServiceDetailPage() {
         <section className="bg-white py-16 lg:py-24">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-2 gap-14 lg:gap-16">
             <div>
-              <h2 className="t-h2 text-primary mb-8">Ce facem</h2>
+              <h2 className="t-h2 text-primary mb-8">{service.featuresTitle}</h2>
               <ul className="divide-y divide-primary/15 border-y border-primary/15">
                 {service.features.map((f) => (
                   <li key={f} className="flex items-start gap-3 py-4 text-primary font-medium">
@@ -79,6 +80,13 @@ export default function ServiceDetailPage() {
             <div className="h-64 md:h-72 lg:h-80 md:col-span-2 lg:col-span-1 rounded-2xl overflow-hidden">
               <ServiceArt id="telefon" wide className="w-full" />
             </div>
+          </div>
+        </section>
+
+        <section className="bg-white py-16 lg:py-24">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-[2fr_3fr] gap-10 lg:gap-16">
+            <h2 className="t-h2 text-primary">Ce ne întreabă clienții</h2>
+            <FaqList items={service.faqs} />
           </div>
         </section>
 
