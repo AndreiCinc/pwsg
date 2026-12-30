@@ -27,7 +27,7 @@ export default function Header() {
 
   const linkClass = (path: string) =>
     `rounded-lg font-medium transition-colors duration-300 ${
-      (path === '/servicii' ? pathname.startsWith(path) || pathname === '/admin-airbnb' : pathname === path) ? 'bg-primary/10 text-primary' : 'text-foreground/70 hover:text-primary hover:bg-primary/5'
+      (path === '/servicii' ? pathname.startsWith(path) : pathname === path) ? 'bg-primary/10 text-primary' : 'text-foreground/70 hover:text-primary hover:bg-primary/5'
     }`;
 
   return (

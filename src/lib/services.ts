@@ -66,7 +66,7 @@ export const SERVICES: Service[] = [
   },
   {
     id: 'administrare',
-    path: '/admin-airbnb',
+    path: '/servicii/administrare-regim-hotelier',
     title: 'Administrare în regim hotelier',
     name: 'Administrare',
     imageId: '88f881_266d2806ab7544748020b1b4f988a226~mv2.png',

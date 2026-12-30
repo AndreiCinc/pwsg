@@ -1,7 +1,8 @@
 // Adresele site-ului vechi (pwsg-group.ro) și paginile care le înlocuiesc.
 // Cheile sunt fără diacritice: așa se potrivesc indiferent cum e scris „ș” sau „ț” în link.
 const OLD_PATHS: Record<string, string> = {
-  '/regim-hotelier': '/admin-airbnb',
+  '/regim-hotelier': '/servicii/administrare-regim-hotelier',
+  '/admin-airbnb': '/servicii/administrare-regim-hotelier',
   '/service-page/curatenie-si-intretinere-profesionala': '/servicii/curatenie',
   '/service-page/spalare-cu-apa-sub-presiune': '/servicii/curatenie',
   '/service-page/amenajari-spatii-verzi': '/servicii/spatii-verzi',

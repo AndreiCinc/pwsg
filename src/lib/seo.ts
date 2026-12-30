@@ -21,7 +21,7 @@ export const PAGE_META: Record<string, PageMeta> = {
     title: 'Firmă de curățenie Cluj: apartamente și birouri | PWSG Group',
     description: 'Curățenie generală, la domiciliu, la birou și după renovare, în Cluj-Napoca, Florești, Baciu și împrejurimi. Spune-ne suprafața și cere un preț.',
   },
-  '/admin-airbnb': {
+  '/servicii/administrare-regim-hotelier': {
     title: 'Administrare apartamente în regim hotelier Cluj | PWSG Group',
     description: 'Administrare pentru Airbnb și Booking în Cluj-Napoca: anunț, rezervări, oaspeți, check-in și curățenie. Cere o estimare pentru locuința ta.',
   },

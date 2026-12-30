@@ -44,9 +44,10 @@ const routes = [
       { path: "servicii/:id", element: <ServiceDetailPage />, routeMetadata: { pageIdentifier: 'service-detail' } },
       { path: "despre", element: <AboutPage />, routeMetadata: { pageIdentifier: 'about' } },
       { path: "contact", element: <ContactPage />, routeMetadata: { pageIdentifier: 'contact' } },
-      { path: "admin-airbnb", element: <AdminAirbnbPage />, routeMetadata: { pageIdentifier: 'admin-airbnb' } },
+      { path: "servicii/administrare-regim-hotelier", element: <AdminAirbnbPage />, routeMetadata: { pageIdentifier: 'admin-airbnb' } },
       // Serverul răspunde deja cu 301; ruta acoperă doar navigarea din interiorul site-ului.
-      { path: "regim-hotelier", element: <Navigate to="/admin-airbnb" replace />, routeMetadata: { pageIdentifier: 'hotel-regim' } },
+      { path: "regim-hotelier", element: <Navigate to="/servicii/administrare-regim-hotelier" replace />, routeMetadata: { pageIdentifier: 'hotel-regim' } },
+      { path: "admin-airbnb", element: <Navigate to="/servicii/administrare-regim-hotelier" replace />, routeMetadata: { pageIdentifier: 'admin-airbnb-old' } },
       { path: "termeni-si-conditii", element: <TermsAndConditionsPage />, routeMetadata: { pageIdentifier: 'terms-conditions' } },
       { path: "politica-confidentialitate", element: <PrivacyPolicyPage />, routeMetadata: { pageIdentifier: 'privacy-policy' } },
       { path: "politica-cookies", element: <CookiesPage />, routeMetadata: { pageIdentifier: 'cookies' } },
