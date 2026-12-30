@@ -1,124 +1,113 @@
 import { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, Phone, ArrowRight } from 'lucide-react';
-import { Button } from '@/components/ui/button';
+import { ArrowRight, ChevronDown, Menu, Phone, X } from 'lucide-react';
 import { motion } from 'framer-motion';
+import Logo from '@/components/Logo';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
+import { PHONE_LIST } from '@/lib/contact';
+
+const navLinks = [
+  { path: '/', label: 'Acasă' },
+  { path: '/servicii', label: 'Servicii' },
+  { path: '/despre', label: 'Despre' },
+  { path: '/contact', label: 'Contact' },
+];
+
+// Ancora duce la formular chiar și când ești deja pe pagina de contact.
+const FORM_LINK = '/contact#formular';
 
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const location = useLocation();
+  const { pathname } = useLocation();
 
-  const navLinks = [
-    { path: '/', label: 'Acasă' },
-    { path: '/servicii', label: 'Servicii' },
-    { path: '/regim-hotelier', label: 'Regim Hotelier' },
-    { path: '/despre', label: 'Despre' },
-    { path: '/contact', label: 'Contact' }
-  ];
-
-  const isActive = (path: string) => location.pathname === path;
+  const linkClass = (path: string) =>
+    `rounded-lg font-medium transition-colors duration-300 ${
+      pathname === path ? 'bg-primary/10 text-primary' : 'text-foreground/70 hover:text-primary hover:bg-primary/5'
+    }`;
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-b border-border/30 shadow-sm">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+    <header className="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-b border-border shadow-sm">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <div className="flex items-center justify-between h-[79px]">
-          {/* Logo */}
-          <Link to="/" className="flex items-center gap-2 group">
-            <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-primary to-primary/80 flex items-center justify-center">
-              <span className="text-white font-heading font-bold text-lg">P</span>
-            </div>
-            <span className="text-xl font-heading font-bold text-primary group-hover:text-primary/80 transition-colors hidden sm:inline">
-              PWSG Group
-            </span>
-          </Link>
+          <Logo />
 
-          {/* Desktop Navigation */}
           <nav className="hidden lg:flex items-center gap-1">
-            {navLinks.map((link) => (
-              <Link
-                key={link.path}
-                to={link.path}
-                className={`px-4 py-2 rounded-lg font-paragraph text-sm font-medium transition-all duration-300 ${
-                  isActive(link.path)
-                    ? 'bg-primary/10 text-primary font-semibold'
-                    : 'text-foreground/70 hover:text-primary hover:bg-primary/5'
-                }`}
-              >
-                {link.label}
-              </Link>
+            {navLinks.map(({ path, label }) => (
+              <Link key={path} to={path} className={`px-4 py-2 text-sm ${linkClass(path)}`}>{label}</Link>
             ))}
           </nav>
 
-          {/* CTA Section */}
-          <div className="hidden md:flex items-center gap-3">
-            <a 
-              href="tel:0747075974" 
-              className="flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium text-foreground/70 hover:text-primary hover:bg-primary/5 transition-all duration-300"
+          <div className="flex items-center gap-2 sm:gap-3">
+            <div className="hidden md:block">
+              <DropdownMenu modal={false}>
+                <DropdownMenuTrigger className="flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium text-foreground/70 hover:text-primary hover:bg-primary/5 transition-colors">
+                  <Phone className="w-4 h-4" /> Sună-ne <ChevronDown className="w-4 h-4" />
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end" className="bg-white p-2 min-w-[260px]">
+                  {PHONE_LIST.map(({ label, display, href }) => (
+                    <DropdownMenuItem key={href} asChild>
+                      <a href={href} className="flex flex-col items-start gap-0.5 px-3 py-2.5 rounded-md cursor-pointer hover:bg-primary/5 focus:bg-primary/5">
+                        <span className="text-xs text-muted-foreground">{label}</span>
+                        <span className="text-sm font-semibold text-primary">{display}</span>
+                      </a>
+                    </DropdownMenuItem>
+                  ))}
+                </DropdownMenuContent>
+              </DropdownMenu>
+            </div>
+            <Link
+              to={FORM_LINK}
+              className="hidden md:inline-flex items-center gap-2 bg-accent hover:brightness-110 text-white text-sm font-semibold rounded-lg px-6 py-2.5 shadow-md shadow-accent/20 transition-all"
             >
-              <Phone className="w-4 h-4" />
-              <span className="hidden lg:inline">0747 075 974</span>
-            </a>
-            <Button 
-              asChild 
-              className="bg-accent hover:bg-accent/90 text-white font-semibold rounded-lg px-6 py-2 h-auto shadow-md shadow-accent/20 hover:shadow-accent/40 transition-all duration-300 hover:-translate-y-0.5 group"
+              Consultație <ArrowRight className="w-4 h-4" />
+            </Link>
+            <button
+              onClick={() => setIsMenuOpen(!isMenuOpen)}
+              className="lg:hidden p-2 hover:bg-primary/10 rounded-lg transition-colors text-foreground"
+              aria-label={isMenuOpen ? 'Închide meniul' : 'Deschide meniul'}
+              aria-expanded={isMenuOpen}
             >
-              <Link to="/contact" className="flex items-center gap-2">
-                Consultație
-                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-              </Link>
-            </Button>
+              {isMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            </button>
           </div>
-
-          {/* Mobile Menu Button */}
-          <button
-            onClick={() => setIsMenuOpen(!isMenuOpen)}
-            className="lg:hidden p-2 hover:bg-primary/10 rounded-lg transition-colors text-foreground"
-            aria-label="Toggle menu"
-          >
-            {isMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-          </button>
         </div>
 
-        {/* Mobile Menu */}
         {isMenuOpen && (
-          <motion.nav 
-            className="lg:hidden pb-6 border-t border-border/30 pt-4"
+          <motion.nav
+            className="lg:hidden pb-6 border-t border-border pt-4 max-h-[calc(100vh-80px)] overflow-y-auto"
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.2 }}
           >
-            <div className="flex flex-col gap-2">
-              {navLinks.map((link) => (
-                <Link
-                  key={link.path}
-                  to={link.path}
-                  onClick={() => setIsMenuOpen(false)}
-                  className={`px-4 py-3 rounded-lg font-paragraph text-base font-medium transition-all duration-300 ${
-                    isActive(link.path)
-                      ? 'bg-primary/10 text-primary font-semibold'
-                      : 'text-foreground/70 hover:text-primary hover:bg-primary/5'
-                  }`}
-                >
-                  {link.label}
+            <div className="flex flex-col gap-1">
+              {navLinks.map(({ path, label }) => (
+                <Link key={path} to={path} onClick={() => setIsMenuOpen(false)} className={`px-4 py-3 text-base ${linkClass(path)}`}>
+                  {label}
                 </Link>
               ))}
-              <a
-                href="tel:0747075974"
-                className="flex items-center gap-2 px-4 py-3 rounded-lg text-base font-medium text-foreground/70 hover:text-primary hover:bg-primary/5 transition-all duration-300"
+              <div className="border-t border-border mt-2 pt-2">
+                {PHONE_LIST.map(({ label, display, href }) => (
+                  <a key={href} href={href} className="flex items-center gap-3 px-4 py-2.5 rounded-lg hover:bg-primary/5">
+                    <Phone className="w-4 h-4 text-accent flex-shrink-0" />
+                    <span>
+                      <span className="block text-base font-semibold text-primary">{display}</span>
+                      <span className="block text-xs text-muted-foreground">{label}</span>
+                    </span>
+                  </a>
+                ))}
+              </div>
+              <Link
+                to={FORM_LINK}
+                onClick={() => setIsMenuOpen(false)}
+                className="flex items-center justify-center gap-2 bg-accent text-white font-semibold rounded-lg mt-3 py-3"
               >
-                <Phone className="w-4 h-4" />
-                <span className="font-paragraph">0747 075 974</span>
-              </a>
-              <Button 
-                asChild 
-                className="bg-accent hover:bg-accent/90 text-white font-semibold rounded-lg w-full mt-2 py-3 h-auto shadow-md shadow-accent/20"
-              >
-                <Link to="/contact" onClick={() => setIsMenuOpen(false)} className="flex items-center justify-center gap-2">
-                  Consultație gratuită
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
-              </Button>
+                Consultație gratuită <ArrowRight className="w-4 h-4" />
+              </Link>
             </div>
           </motion.nav>
         )}

@@ -347,49 +347,49 @@ A. DREPTUL DE ACCES:
 • Dreptul de a ști ce date personale deții
 • Copie a datelor în format ușor de utilizat
 • Informații despre prelucrare
-• Cerere: info@pwsggroup.ro
+• Cerere: contact@pwsg-group.ro
 
 B. DREPTUL DE RECTIFICARE:
 • Corectarea datelor inexacte
 • Completarea datelor incomplete
 • Actualizare informații de contact
-• Cerere: info@pwsggroup.ro
+• Cerere: contact@pwsg-group.ro
 
 C. DREPTUL LA ȘTERGERE:
 • Ștergerea datelor în anumite condiții
 • "Dreptul de a fi uitat"
 • Excepții pentru obligații legale
-• Cerere: info@pwsggroup.ro
+• Cerere: contact@pwsg-group.ro
 
 D. DREPTUL DE RESTRICȚIE:
 • Limitarea prelucrării datelor
 • Suspendarea utilizării temporare
 • Păstrarea datelor fără prelucrare
-• Cerere: info@pwsggroup.ro
+• Cerere: contact@pwsg-group.ro
 
 E. DREPTUL LA PORTABILITATE:
 • Primirea datelor în format structurat
 • Transfer la alt responsabil
 • Datele în format machine-readable
-• Cerere: info@pwsggroup.ro
+• Cerere: contact@pwsg-group.ro
 
 F. DREPTUL DE OPOZIȚIE:
 • Refuzul prelucrării pentru marketing
 • Opoziție la profilare
 • Opoziție la scopuri de cercetare
-• Cerere: info@pwsggroup.ro
+• Cerere: contact@pwsg-group.ro
 
 G. DREPTURI PRIVIND DECIZIILE AUTOMATIZATE:
 • Dreptul de a nu fi supus deciziilor automate
 • Intervenție umană
 • Explicații privind deciziile
-• Cerere: info@pwsggroup.ro
+• Cerere: contact@pwsg-group.ro
 
 H. RETRAGEREA CONSIMȚĂMÂNTULUI:
 • Retragere oricând
 • Fără penalizări
 • Ușor de realizat
-• Cerere: info@pwsggroup.ro
+• Cerere: contact@pwsg-group.ro
 
 I. DEPUNEREA UNEI PLÂNGERI:
 • Dreptul de a depune plângere la autoritatea de protecție
@@ -399,7 +399,7 @@ I. DEPUNEREA UNEI PLÂNGERI:
 J. EXERCITAREA DREPTURILOR:
 
 Pentru a-ți exercita drepturile:
-• Trimite o cerere scrisă la: info@pwsggroup.ro
+• Trimite o cerere scrisă la: contact@pwsg-group.ro
 • Include: nume, email, descrierea cererii
 • Răspuns în termen de 30 de zile
 • Extensie cu 60 de zile dacă necesar
@@ -467,22 +467,21 @@ D. EXCEPȚII LA ȘTERGERE:
 
 Dacă ai întrebări privind protecția datelor sau această politică:
 
-Email: privacy@pwsggroup.ro
+Email: contact@pwsg-group.ro
 Telefon: 0747 075 974
-Adresă: Cluj-Napoca, România
-Disponibilitate: 24/7 pentru urgențe
+Adresă: Str. Bulgarilor 10, Cluj-Napoca
 
 B. RESPONSABIL DE PRELUCRARE:
 
 PWSG Group
-Cluj-Napoca, România
-Email: info@pwsggroup.ro
+Str. Bulgarilor 10, Cluj-Napoca
+Email: contact@pwsg-group.ro
 Telefon: 0747 075 974
 
 C. EXERCITAREA DREPTURILOR:
 
 Pentru a-ți exercita drepturile GDPR:
-• Trimite cerere la: privacy@pwsggroup.ro
+• Trimite cerere la: contact@pwsg-group.ro
 • Include: nume, email, tip de cerere
 • Răspuns în termen de 30 de zile
 
@@ -576,7 +575,7 @@ C. CONSIMȚĂMÂNT PARENTAL:
 
 D. CONTACT:
 
-• Raportează colectare de date de copii la: privacy@pwsggroup.ro
+• Raportează colectare de date de copii la: contact@pwsg-group.ro
 • Ștergere imediată
 • Investigare și măsuri corective`
     }
@@ -605,10 +604,10 @@ D. CONTACT:
   return (
     <div className="flex flex-col min-h-screen">
       <Header />
-      <main className="flex-1">
+      <main className="flex-1 pt-20">
         {/* Breadcrumb Navigation */}
         <section className="bg-white border-b border-border/20">
-          <div className="max-w-[100rem] mx-auto px-4 sm:px-6 lg:px-8 py-4">
+          <div className="max-w-5xl mx-auto px-4 sm:px-6  py-4">
             <div className="flex items-center gap-2 text-sm font-paragraph text-foreground/60">
               <Link to="/" className="hover:text-primary transition-colors">Acasă</Link>
               <ChevronRight className="w-4 h-4" />
@@ -618,8 +617,8 @@ D. CONTACT:
         </section>
 
         {/* Hero Section */}
-        <section className="pt-16 pb-20 bg-gradient-to-br from-primary/5 via-white to-accent/5">
-          <div className="max-w-[100rem] mx-auto px-4 sm:px-6 lg:px-8">
+        <section className="py-16 bg-gradient-to-br from-primary/5 via-white to-accent/5">
+          <div className="max-w-5xl mx-auto px-4 sm:px-6 ">
             <motion.div
               initial={{ opacity: 0, y: -20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -630,7 +629,7 @@ D. CONTACT:
                 <Lock className="w-4 h-4 text-accent" />
                 <span className="text-accent font-semibold text-xs uppercase tracking-widest">Protecția Datelor</span>
               </div>
-              <h1 className="text-5xl md:text-7xl font-heading font-bold text-primary mb-6 leading-tight">
+              <h1 className="text-4xl md:text-5xl font-heading font-bold text-primary mb-6 leading-tight">
                 Politica de Confidențialitate
               </h1>
               <p className="text-lg text-foreground/70 max-w-3xl mx-auto font-paragraph leading-relaxed mb-8">
@@ -645,7 +644,7 @@ D. CONTACT:
 
         {/* Table of Contents */}
         <section className="py-12 bg-white border-b border-border/30">
-          <div className="max-w-[100rem] mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-5xl mx-auto px-4 sm:px-6 ">
             <h2 className="text-2xl font-heading font-bold text-primary mb-8">Cuprins</h2>
             <motion.div
               variants={containerVariants}
@@ -659,7 +658,11 @@ D. CONTACT:
                 return (
                   <motion.button
                     key={section.id}
-                    onClick={() => setExpandedSection(section.id)}
+                    onClick={() => {
+                      setExpandedSection(section.id);
+                      // După ce secțiunea deschisă anterior s-a închis și pagina are înălțimea finală.
+                      setTimeout(() => document.getElementById(section.id)?.scrollIntoView({ behavior: 'smooth' }), 100);
+                    }}
                     variants={itemVariants}
                     className="group flex items-center gap-3 p-4 rounded-lg hover:bg-accent/10 transition-all duration-300 border border-border/20 hover:border-accent/30 text-left"
                   >
@@ -676,7 +679,7 @@ D. CONTACT:
 
         {/* Main Content */}
         <section className="py-16 bg-white">
-          <div className="max-w-[100rem] mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-5xl mx-auto px-4 sm:px-6 ">
             <motion.div
               variants={containerVariants}
               initial="hidden"
@@ -741,7 +744,7 @@ D. CONTACT:
 
         {/* Important Notice */}
         <section className="py-16 bg-gradient-to-r from-accent/10 to-accent/5 border-y border-accent/20">
-          <div className="max-w-[100rem] mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-5xl mx-auto px-4 sm:px-6 ">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -770,7 +773,7 @@ D. CONTACT:
 
         {/* CTA Section */}
         <section className="py-24 bg-white">
-          <div className="max-w-[100rem] mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <div className="max-w-5xl mx-auto px-4 sm:px-6  text-center">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -780,14 +783,14 @@ D. CONTACT:
                 Ai întrebări privind confidențialitatea?
               </h2>
               <p className="text-lg text-foreground/70 mb-10 max-w-2xl mx-auto font-paragraph leading-relaxed">
-                Contactează-ne și vom clarifica orice nelămuriri privind protecția datelor și utilizarea cookie-urilor. Echipa noastră de protecție a datelor este disponibilă 24/7.
+                Contactează-ne și vom clarifica orice nelămuriri privind protecția datelor și utilizarea cookie-urilor.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
                 <a
-                  href="mailto:privacy@pwsggroup.ro"
+                  href="mailto:contact@pwsg-group.ro"
                   className="inline-flex items-center gap-2 px-8 py-4 rounded-lg font-semibold text-white bg-accent hover:bg-accent/90 transition-all duration-300 hover:shadow-lg hover:shadow-accent/30 hover:-translate-y-0.5"
                 >
-                  privacy@pwsggroup.ro <ChevronRight className="w-4 h-4" />
+                  contact@pwsg-group.ro <ChevronRight className="w-4 h-4" />
                 </a>
                 <a
                   href="tel:0747075974"

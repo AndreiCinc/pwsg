@@ -2,6 +2,7 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { BarChart2, Camera, CheckCircle, ChevronRight, Key, MessageCircle, Shield, Sparkles, Star, TrendingUp } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { PHONES } from '@/lib/contact';
 
 // SEO-optimized page: "Administrare Airbnb Booking Cluj-Napoca"
 
@@ -33,7 +34,6 @@ const platforms = [
   { name: 'Airbnb', rating: '5.0 ★', color: '#FF5A5F' },
   { name: 'Booking.com', rating: '9.5 / 10', color: '#003580' },
   { name: 'Travelminit', rating: 'Top Host', color: '#3DAA3C' },
-  { name: 'Vrbo', rating: 'Premier', color: '#1F3C5A' },
 ];
 
 const faqs = [
@@ -67,23 +67,23 @@ export default function AdministrareAirbnb() {
   return (
     <div className="flex flex-col min-h-screen">
       <Header />
-      <main className="flex-1">
+      <main className="flex-1 pt-20">
       {/* SEO Hero */}
-      <section className="pt-10 pb-20 bg-white">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="grid md:grid-cols-2 gap-16 items-center">
+      <section className="py-16 lg:py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-16 items-center">
             <div>
               <span className="inline-block px-3 py-1 rounded-full text-xs font-semibold mb-4 tracking-widest uppercase whitespace-nowrap" style={{ backgroundColor: '#EAF7F1', color: '#3DAA3C' }}>
-                Cluj-Napoca · Disponibili 24/7
+                Administrare regim hotelier
               </span>
               {/* H1 cu keywords principale */}
-              <h1 className="text-4xl md:text-5xl font-bold mb-5 leading-tight" style={{ color: '#1F3C5A' }}>
-                Administrare Airbnb & Booking.com în Cluj-Napoca
+              <h1 className="text-4xl md:text-5xl font-bold mb-5 !leading-tight" style={{ color: '#1F3C5A' }}>
+                Administrare Airbnb & Booking.com în <span className="whitespace-nowrap">Cluj-Napoca</span>
               </h1>
               <p className="text-gray-600 leading-relaxed mb-5 text-lg">
                 Ne ocupăm de <strong>administrarea locuințelor în regim hotelier</strong> în Cluj-Napoca. Listăm, gestionăm rezervările, facem check-in, curățenie — tu nu trebuie să faci nimic, doar să încasezi.
               </p>
-              <p className="text-gray-500 leading-relaxed mb-8">
+              <p className="text-gray-600 leading-relaxed mb-8">
                 Clienții noștri au ajuns să câștige cu până la <strong>260% mai mult</strong> față de chiria clasică, cu un grad de ocupare mai mare și fără bătăi de cap.
               </p>
               <div className="flex flex-wrap gap-4">
@@ -95,16 +95,16 @@ export default function AdministrareAirbnb() {
                   Consultație gratuită <ChevronRight className="w-4 h-4" />
                 </Link>
                 <a
-                  href="tel:+40747075974"
+                  href={PHONES.hosting.href}
                   className="inline-flex items-center gap-2 px-8 py-4 rounded-lg font-semibold border-2 transition-all hover:bg-gray-50"
                   style={{ color: '#1F3C5A', borderColor: '#1F3C5A' }}
                 >
-                  0747 075 974
+                  {PHONES.hosting.display}
                 </a>
               </div>
             </div>
             <div className="bg-gradient-to-br from-[#1F3C5A] to-[#2d5475] rounded-2xl p-8 text-white">
-              <h3 className="text-xl font-semibold mb-6">Calculează venitul estimat</h3>
+              <h3 className="text-xl font-semibold mb-6">Exemple de venit estimat</h3>
               <div className="space-y-4">
                 {[
                   { label: 'Apartament 2 camere Cluj', old: '1.200 lei/lună', nou: '3.500+ lei/lună' },
@@ -112,11 +112,11 @@ export default function AdministrareAirbnb() {
                   { label: 'Casă / Vilă Cluj', old: '2.500 lei/lună', nou: '8.000+ lei/lună' },
                 ].map(({ label, old, nou }) => (
                   <div key={label} className="bg-white/10 rounded-xl p-4">
-                    <p className="text-blue-200 text-sm mb-2">{label}</p>
+                    <p className="text-white/75 text-sm mb-2">{label}</p>
                     <div className="flex justify-between items-center">
                       <div>
-                        <p className="text-xs text-blue-300">Fără administrare</p>
-                        <p className="text-lg font-semibold text-blue-200 line-through">{old}</p>
+                        <p className="text-xs text-white/70">Fără administrare</p>
+                        <p className="text-lg font-semibold text-white/75 line-through">{old}</p>
                       </div>
                       <ChevronRight className="w-5 h-5 text-[#3DAA3C]" />
                       <div className="text-right">
@@ -127,7 +127,7 @@ export default function AdministrareAirbnb() {
                   </div>
                 ))}
               </div>
-              <p className="text-blue-300 text-xs mt-4">* Estimări medii bazate pe proprietăți similare gestionate. Rezultatele pot varia.</p>
+              <p className="text-white/70 text-xs mt-4">* Estimări medii bazate pe proprietăți similare gestionate. Rezultatele pot varia.</p>
             </div>
           </div>
         </div>
@@ -135,9 +135,9 @@ export default function AdministrareAirbnb() {
 
       {/* Platforms */}
       <section className="py-10 border-y border-gray-100" style={{ backgroundColor: '#F5F7F8' }}>
-        <div className="max-w-7xl mx-auto px-6">
-          <p className="text-center text-gray-500 text-sm font-medium mb-6">Gestionăm proprietatea ta pe toate platformele majore</p>
-          <div className="flex flex-wrap justify-center gap-6">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6">
+          <p className="text-center text-gray-600 text-sm font-medium mb-6">Gestionăm proprietatea ta pe toate platformele majore</p>
+          <div className="flex flex-wrap justify-center gap-4 sm:gap-6">
             {platforms.map(({ name, rating, color }) => (
               <div key={name} className="bg-white rounded-xl px-6 py-3 shadow-sm flex items-center gap-3">
                 <div className="w-3 h-3 rounded-full" style={{ backgroundColor: color }} />
@@ -145,29 +145,30 @@ export default function AdministrareAirbnb() {
                 <span className="text-xs font-medium" style={{ color }}>{rating}</span>
               </div>
             ))}
+            <span className="self-center text-sm font-medium text-gray-600">și altele</span>
           </div>
         </div>
       </section>
 
       {/* Cum functioneaza */}
       <section className="py-24 bg-white">
-        <div className="max-w-7xl mx-auto px-6">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="text-center mb-14">
             <p className="text-[#3DAA3C] font-medium text-sm uppercase tracking-widest mb-3">Procesul nostru</p>
             <h2 className="text-4xl font-bold" style={{ color: '#1F3C5A' }}>Cum funcționează administrarea 360°</h2>
-            <p className="text-gray-500 mt-4 max-w-2xl mx-auto">De la semnarea contractului până la primele rezervări, știi exact ce facem și în ce ordine.</p>
+            <p className="text-gray-600 mt-4 max-w-2xl mx-auto">De la semnarea contractului până la primele rezervări, știi exact ce facem și în ce ordine.</p>
           </div>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {steps.map(({ icon: Icon, title, desc }, i) => (
               <div key={title} className="bg-[#F5F7F8] rounded-2xl p-7 relative">
-                <span className="absolute top-4 right-4 text-5xl font-black text-gray-100 select-none leading-none">
+                <span className="absolute top-4 right-4 text-5xl font-black text-primary/10 select-none leading-none">
                   {String(i + 1).padStart(2, '0')}
                 </span>
                 <div className="w-12 h-12 rounded-xl flex items-center justify-center mb-5" style={{ backgroundColor: '#EAF7F1' }}>
                   <Icon className="w-6 h-6" style={{ color: '#3DAA3C' }} />
                 </div>
                 <h3 className="font-semibold text-base mb-2" style={{ color: '#1F3C5A' }}>{title}</h3>
-                <p className="text-gray-500 text-sm leading-relaxed">{desc}</p>
+                <p className="text-gray-600 text-sm leading-relaxed">{desc}</p>
               </div>
             ))}
           </div>
@@ -176,12 +177,12 @@ export default function AdministrareAirbnb() {
 
       {/* Ce include */}
       <section className="py-24" style={{ backgroundColor: '#1F3C5A' }}>
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="grid md:grid-cols-2 gap-16 items-center">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-16 items-center">
             <div>
               <p className="text-[#3DAA3C] font-medium text-sm uppercase tracking-widest mb-3">Pachet complet</p>
               <h2 className="text-4xl font-bold text-white mb-6">Ce include administrarea 360°</h2>
-              <p className="text-blue-200 leading-relaxed mb-8">
+              <p className="text-white/75 leading-relaxed mb-8">
                 Nu mai ții evidența curățeniei, nu mai răspunzi la mesaje noaptea, nu mai coordonezi check-in-uri. Noi preluăm tot, tu primești banii la sfârșitul lunii.
               </p>
               <Link
@@ -206,7 +207,7 @@ export default function AdministrareAirbnb() {
 
       {/* Beneficii / Garantii */}
       <section className="py-24 bg-white">
-        <div className="max-w-7xl mx-auto px-6">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="text-center mb-14">
             <p className="text-[#3DAA3C] font-medium text-sm uppercase tracking-widest mb-3">Garanții & Beneficii</p>
             <h2 className="text-4xl font-bold" style={{ color: '#1F3C5A' }}>De ce proprietarii aleg PWSG Group</h2>
@@ -254,7 +255,7 @@ export default function AdministrareAirbnb() {
                 <h3 className="text-lg font-semibold mb-4" style={{ color: '#1F3C5A' }}>{title}</h3>
                 <ul className="space-y-2">
                   {items.map((item) => (
-                    <li key={item} className="flex items-start gap-2 text-sm text-gray-500">
+                    <li key={item} className="flex items-start gap-2 text-sm text-gray-600">
                       <CheckCircle className="w-4 h-4 flex-shrink-0 mt-0.5" style={{ color: '#3DAA3C' }} />
                       {item}
                     </li>
@@ -268,7 +269,7 @@ export default function AdministrareAirbnb() {
 
       {/* FAQ - SEO boost */}
       <section className="py-24" style={{ backgroundColor: '#F5F7F8' }}>
-        <div className="max-w-3xl mx-auto px-6">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6">
           <div className="text-center mb-14">
             <p className="text-[#3DAA3C] font-medium text-sm uppercase tracking-widest mb-3">Întrebări frecvente</p>
             <h2 className="text-4xl font-bold" style={{ color: '#1F3C5A' }}>Totul despre administrarea Airbnb</h2>
@@ -277,7 +278,7 @@ export default function AdministrareAirbnb() {
             {faqs.map(({ q, a }) => (
               <div key={q} className="bg-white rounded-2xl p-6 shadow-sm">
                 <h3 className="font-semibold mb-3" style={{ color: '#1F3C5A' }}>{q}</h3>
-                <p className="text-gray-500 text-sm leading-relaxed">{a}</p>
+                <p className="text-gray-600 text-sm leading-relaxed">{a}</p>
               </div>
             ))}
           </div>
@@ -286,7 +287,7 @@ export default function AdministrareAirbnb() {
 
       {/* Final CTA */}
       <section className="py-20 bg-white text-center">
-        <div className="max-w-2xl mx-auto px-6">
+        <div className="max-w-2xl mx-auto px-4 sm:px-6">
           <h2 className="text-4xl font-bold mb-5" style={{ color: '#1F3C5A' }}>
             Începe să câștigi mai mult din proprietatea ta
           </h2>
@@ -302,11 +303,11 @@ export default function AdministrareAirbnb() {
               Consultație gratuită <ChevronRight className="w-4 h-4" />
             </Link>
             <a
-              href="tel:+40747075974"
+              href={PHONES.hosting.href}
               className="inline-flex items-center gap-2 px-8 py-4 rounded-lg font-semibold border-2 transition-all hover:bg-gray-50"
               style={{ color: '#1F3C5A', borderColor: '#1F3C5A' }}
             >
-              Sună: 0747 075 974
+              Sună: {PHONES.hosting.display}
             </a>
           </div>
         </div>

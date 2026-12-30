@@ -21,9 +21,10 @@ export default function TermsAndConditionsPage() {
       icon: Shield,
       content: `PWSG Group oferă o gamă completă de servicii de management al proprietăților, inclusiv:
 • Administrarea locuințelor în regim hotelier (Airbnb, Booking.com)
-• Servicii de curățenie profesională
+• Servicii de curățenie profesională, inclusiv spălare sub presiune
+• Servicii de spălătorie și curățătorie haine
 • Amenajări și întreținere spații verzi
-• Spălare sub presiune și servicii de curățare
+• Deszăpezire
 • Consultanță și suport pentru proprietari
 
 Serviciile sunt oferite în Cluj-Napoca și zonele limitrofe. Descrierile detaliate ale fiecărui serviciu sunt disponibile pe site-ul nostru.`
@@ -118,10 +119,9 @@ Răspunderea noastră totală nu va depăși valoarea serviciilor plătite în u
       title: '11. Contact și Suport',
       icon: Phone,
       content: `Pentru orice întrebări sau reclamații privind acești Termeni:
-• Email: info@pwsggroup.ro
+• Email: contact@pwsg-group.ro
 • Telefon: 0747 075 974
-• Adresă: Cluj-Napoca, România
-• Disponibilitate: 24/7 pentru urgențe
+• Adresă: Str. Bulgarilor 10, Cluj-Napoca
 
 Răspunsurile la întrebări vor fi furnizate în termen de 24-48 de ore.`
     }
@@ -150,10 +150,10 @@ Răspunsurile la întrebări vor fi furnizate în termen de 24-48 de ore.`
   return (
     <div className="flex flex-col min-h-screen">
       <Header />
-      <main className="flex-1">
+      <main className="flex-1 pt-20">
         {/* Breadcrumb Navigation */}
         <section className="bg-white border-b border-border/20">
-          <div className="max-w-[100rem] mx-auto px-4 sm:px-6 lg:px-8 py-4">
+          <div className="max-w-5xl mx-auto px-4 sm:px-6  py-4">
             <div className="flex items-center gap-2 text-sm font-paragraph text-foreground/60">
               <Link to="/" className="hover:text-primary transition-colors">Acasă</Link>
               <ChevronRight className="w-4 h-4" />
@@ -163,8 +163,8 @@ Răspunsurile la întrebări vor fi furnizate în termen de 24-48 de ore.`
         </section>
 
         {/* Hero Section */}
-        <section className="pt-16 pb-20 bg-gradient-to-br from-primary/5 via-white to-accent/5">
-          <div className="max-w-[100rem] mx-auto px-4 sm:px-6 lg:px-8">
+        <section className="py-16 bg-gradient-to-br from-primary/5 via-white to-accent/5">
+          <div className="max-w-5xl mx-auto px-4 sm:px-6 ">
             <motion.div
               initial={{ opacity: 0, y: -20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -175,7 +175,7 @@ Răspunsurile la întrebări vor fi furnizate în termen de 24-48 de ore.`
                 <Shield className="w-4 h-4 text-accent" />
                 <span className="text-accent font-semibold text-xs uppercase tracking-widest">Informații Legale</span>
               </div>
-              <h1 className="text-5xl md:text-7xl font-heading font-bold text-primary mb-6 leading-tight">
+              <h1 className="text-4xl md:text-5xl font-heading font-bold text-primary mb-6 leading-tight">
                 Termeni și Condiții
               </h1>
               <p className="text-lg text-foreground/70 max-w-3xl mx-auto font-paragraph leading-relaxed mb-8">
@@ -190,7 +190,7 @@ Răspunsurile la întrebări vor fi furnizate în termen de 24-48 de ore.`
 
         {/* Table of Contents */}
         <section className="py-12 bg-white border-b border-border/30">
-          <div className="max-w-[100rem] mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-5xl mx-auto px-4 sm:px-6 ">
             <h2 className="text-2xl font-heading font-bold text-primary mb-8">Cuprins</h2>
             <motion.div
               variants={containerVariants}
@@ -204,7 +204,11 @@ Răspunsurile la întrebări vor fi furnizate în termen de 24-48 de ore.`
                 return (
                   <motion.button
                     key={section.id}
-                    onClick={() => setExpandedSection(section.id)}
+                    onClick={() => {
+                      setExpandedSection(section.id);
+                      // După ce secțiunea deschisă anterior s-a închis și pagina are înălțimea finală.
+                      setTimeout(() => document.getElementById(section.id)?.scrollIntoView({ behavior: 'smooth' }), 100);
+                    }}
                     variants={itemVariants}
                     className="group flex items-center gap-3 p-4 rounded-lg hover:bg-accent/10 transition-all duration-300 border border-border/20 hover:border-accent/30 text-left"
                   >
@@ -221,7 +225,7 @@ Răspunsurile la întrebări vor fi furnizate în termen de 24-48 de ore.`
 
         {/* Main Content */}
         <section className="py-16 bg-white">
-          <div className="max-w-[100rem] mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-5xl mx-auto px-4 sm:px-6 ">
             <motion.div
               variants={containerVariants}
               initial="hidden"
@@ -286,7 +290,7 @@ Răspunsurile la întrebări vor fi furnizate în termen de 24-48 de ore.`
 
         {/* Important Notice */}
         <section className="py-16 bg-gradient-to-r from-accent/10 to-accent/5 border-y border-accent/20">
-          <div className="max-w-[100rem] mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-5xl mx-auto px-4 sm:px-6 ">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -315,7 +319,7 @@ Răspunsurile la întrebări vor fi furnizate în termen de 24-48 de ore.`
 
         {/* CTA Section */}
         <section className="py-24 bg-white">
-          <div className="max-w-[100rem] mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <div className="max-w-5xl mx-auto px-4 sm:px-6  text-center">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -325,7 +329,7 @@ Răspunsurile la întrebări vor fi furnizate în termen de 24-48 de ore.`
                 Ai întrebări?
               </h2>
               <p className="text-lg text-foreground/70 mb-10 max-w-2xl mx-auto font-paragraph leading-relaxed">
-                Contactează-ne și vom clarifica orice nelamuriri privind termenii și condițiile noastre. Echipa noastră este disponibilă 24/7 pentru a te ajuta.
+                Contactează-ne și vom clarifica orice nelămuriri privind termenii și condițiile noastre.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
                 <Link
