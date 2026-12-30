@@ -96,7 +96,7 @@
     "@wix/vibe-routes-parser": "^0.0.6",
     "@wix/wix-data-items-sdk": "^1.0.469",
     "@wix/wix-vibe-plugins": "^0.0.8",
-    "astro": "^5.16.5",
+    "astro": "6.4.5",
     "babel-plugin-transform-react-jsx-location": "^0.2.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
@@ -157,6 +157,8 @@
   "overrides": {
     "@wix/services-definitions": "^1.0.1",
     "@wix/services-manager": "^1.0.2",
-    "@wix/services-manager-react": "^1.0.3"
+    "@wix/services-manager-react": "^1.0.3",
+    "@wix/editor-elements-definitions": "file:./stubs/editor-elements-definitions",
+    "@wix/locale-dataset-javascript": "file:./stubs/locale-dataset-javascript"
   }
 }
