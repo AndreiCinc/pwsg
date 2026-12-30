@@ -1,15 +1,17 @@
 import { CheckCircle, Mail, MapPin, Phone, Send } from 'lucide-react';
 import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from 'react';
-import { useLocation } from 'react-router-dom';
+import { useLocation, useSearchParams } from 'react-router-dom';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import Text from '@/components/Text';
 import { BaseCrudService } from '@/integrations';
 import { ADDRESS, EMAIL, PHONE_LIST } from '@/lib/contact';
-import { SERVICES } from '@/lib/services';
+import { getService, SERVICES } from '@/lib/services';
 
 export default function Contact() {
+  const [searchParams] = useSearchParams();
   const [form, setForm] = useState({
-    firstName: '', lastName: '', email: '', phone: '', service: '', message: '',
+    firstName: '', lastName: '', email: '', phone: '', service: getService(searchParams.get('serviciu'))?.id ?? '', message: '',
   });
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -27,6 +29,10 @@ export default function Contact() {
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
+    if (!form.email.trim() && !form.phone.trim()) {
+      setError('Lasă-ne un telefon sau un email, ca să te putem contacta.');
+      return;
+    }
     setLoading(true);
     setError('');
     
@@ -41,7 +47,7 @@ export default function Contact() {
       });
       setSubmitted(true);
     } catch {
-      setError('Mesajul nu a putut fi trimis. Încearcă din nou sau sună-ne direct.');
+      setError('Mesajul nu a plecat. Mai încearcă o dată sau sună-ne.');
     } finally {
       setLoading(false);
     }
@@ -52,21 +58,21 @@ export default function Contact() {
       <Header />
       <main className="flex-1 pt-20">
         {/* Header */}
-        <section className="py-16 bg-white text-center">
-          <div className="max-w-2xl mx-auto px-6">
-            <p className="text-[#3DAA3C] font-medium text-sm uppercase tracking-widest mb-3">Contactează-ne</p>
-            <h1 className="text-4xl md:text-5xl font-bold mb-6" style={{ color: '#1F3C5A' }}>Hai să vorbim</h1>
-            <p className="text-gray-600 leading-relaxed text-lg">
-              Contactează-ne pentru o consultație gratuită sau o ofertă personalizată.
+        <section className="page-top bg-background">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6">
+            
+            <h1 className="t-h1 mb-6" style={{ color: '#12372A' }}>Hai să vorbim</h1>
+            <p className="t-lead text-muted-foreground">
+              <Text>Spune-ne ce ai nevoie și unde. Revenim cu întrebări sau direct cu o ofertă.</Text>
             </p>
           </div>
         </section>
 
-        <section className="py-16" style={{ backgroundColor: '#F5F7F8' }}>
+        <section className="py-10 lg:py-14 bg-white">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 md:grid-cols-3 gap-10">
             {/* Contact info */}
-            <div>
-              <h2 className="text-2xl font-bold mb-8" style={{ color: '#1F3C5A' }}>Date de contact</h2>
+            <div id="telefoane" className="scroll-mt-28">
+              <h2 className="t-h3 text-primary mb-6">Date de contact</h2>
               <div className="space-y-5">
                 {[
                   { icon: MapPin, label: 'Adresă', value: ADDRESS, href: null },
@@ -74,15 +80,15 @@ export default function Contact() {
                   { icon: Mail, label: 'Email', value: EMAIL, href: `mailto:${EMAIL}` },
                 ].map(({ icon: Icon, label, value, href }) => (
                   <div key={label} className="flex items-start gap-4">
-                    <div className="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0" style={{ backgroundColor: '#EAF7F1' }}>
-                      <Icon className="w-5 h-5" style={{ color: '#3DAA3C' }} />
+                    <div className="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0" style={{ backgroundColor: '#E3ECDD' }}>
+                      <Icon className="w-5 h-5" style={{ color: '#1E7A46' }} />
                     </div>
                     <div>
-                      <p className="font-semibold text-sm mb-0.5" style={{ color: '#1F3C5A' }}>{label}</p>
+                      <p className="font-semibold text-primary leading-6">{label}</p>
                       {href ? (
-                        <a href={href} className="text-gray-600 text-sm hover:text-[#3DAA3C] transition-colors">{value}</a>
+                        <a href={href} className="block leading-6 text-muted-foreground hover:text-[#1E7A46] transition-colors">{value}</a>
                       ) : (
-                        <p className="text-gray-600 text-sm">{value}</p>
+                        <p className="text-muted-foreground leading-6">{value}</p>
                       )}
                     </div>
                   </div>
@@ -92,65 +98,65 @@ export default function Contact() {
             </div>
 
             {/* Form */}
-            <div id="formular" className="scroll-mt-28 md:col-span-2 bg-white rounded-2xl shadow-sm p-6 sm:p-8">
+            <div id="formular" className="scroll-mt-28 md:col-span-2 bg-background rounded-2xl p-6 sm:p-8">
               {submitted ? (
                 <div className="flex flex-col items-center justify-center h-full py-16 text-center">
-                  <div className="w-20 h-20 rounded-full flex items-center justify-center mb-6" style={{ backgroundColor: '#EAF7F1' }}>
-                    <CheckCircle className="w-10 h-10" style={{ color: '#3DAA3C' }} />
+                  <div className="w-20 h-20 rounded-full flex items-center justify-center mb-6" style={{ backgroundColor: '#E3ECDD' }}>
+                    <CheckCircle className="w-10 h-10" style={{ color: '#1E7A46' }} />
                   </div>
-                  <h3 className="text-2xl font-bold mb-3" style={{ color: '#1F3C5A' }}>Mesaj trimis cu succes!</h3>
-                  <p className="text-gray-600 max-w-sm">Îți mulțumim! Te vom contacta în cel mai scurt timp, de regulă în mai puțin de 24 de ore.</p>
+                  <h3 className="t-h3 text-primary mb-3">Am primit mesajul tău</h3>
+                  <p className="text-muted-foreground max-w-sm">Mulțumim! Te contactăm cât de repede putem.</p>
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-5">
-                  <h3 className="text-xl font-semibold mb-2" style={{ color: '#1F3C5A' }}>Trimite-ne un mesaj</h3>
+                  <h2 className="t-h3 text-primary mb-6">Trimite-ne un mesaj</h2>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                     <div>
-                      <label className="block text-sm font-medium mb-1.5" style={{ color: '#1F3C5A' }}>Prenume <span className="text-red-500">*</span></label>
-                      <input ref={firstFieldRef} name="firstName" value={form.firstName} onChange={handleChange} required
-                        className="w-full px-4 py-3 rounded-lg border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#3DAA3C] focus:border-transparent"
+                      <label className="block text-sm font-medium mb-1.5" style={{ color: '#12372A' }}>Prenume <span className="text-red-500">*</span></label>
+                      <input ref={firstFieldRef} name="firstName" autoComplete="given-name" value={form.firstName} onChange={handleChange} required
+                        className="w-full px-4 py-3 rounded-lg border border-primary/20 bg-white text-base focus:outline-none focus:ring-2 focus:ring-[#1E7A46] focus:border-transparent"
                         placeholder="Ion" />
                     </div>
                     <div>
-                      <label className="block text-sm font-medium mb-1.5" style={{ color: '#1F3C5A' }}>Nume <span className="text-red-500">*</span></label>
-                      <input name="lastName" value={form.lastName} onChange={handleChange} required
-                        className="w-full px-4 py-3 rounded-lg border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#3DAA3C] focus:border-transparent"
+                      <label className="block text-sm font-medium mb-1.5" style={{ color: '#12372A' }}>Nume <span className="text-red-500">*</span></label>
+                      <input name="lastName" autoComplete="family-name" value={form.lastName} onChange={handleChange} required
+                        className="w-full px-4 py-3 rounded-lg border border-primary/20 bg-white text-base focus:outline-none focus:ring-2 focus:ring-[#1E7A46] focus:border-transparent"
                         placeholder="Popescu" />
                     </div>
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                     <div>
-                      <label className="block text-sm font-medium mb-1.5" style={{ color: '#1F3C5A' }}>Email <span className="text-red-500">*</span></label>
-                      <input type="email" name="email" value={form.email} onChange={handleChange} required
-                        className="w-full px-4 py-3 rounded-lg border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#3DAA3C] focus:border-transparent"
+                      <label className="block text-sm font-medium mb-1.5" style={{ color: '#12372A' }}>Email</label>
+                      <input type="email" name="email" autoComplete="email" value={form.email} onChange={handleChange}
+                        className="w-full px-4 py-3 rounded-lg border border-primary/20 bg-white text-base focus:outline-none focus:ring-2 focus:ring-[#1E7A46] focus:border-transparent"
                         placeholder="ion@email.com" />
                     </div>
                     <div>
-                      <label className="block text-sm font-medium mb-1.5" style={{ color: '#1F3C5A' }}>Telefon</label>
-                      <input type="tel" name="phone" value={form.phone} onChange={handleChange}
-                        className="w-full px-4 py-3 rounded-lg border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#3DAA3C] focus:border-transparent"
+                      <label className="block text-sm font-medium mb-1.5" style={{ color: '#12372A' }}>Telefon</label>
+                      <input type="tel" name="phone" autoComplete="tel" value={form.phone} onChange={handleChange}
+                        className="w-full px-4 py-3 rounded-lg border border-primary/20 bg-white text-base focus:outline-none focus:ring-2 focus:ring-[#1E7A46] focus:border-transparent"
                         placeholder="0740 000 000" />
                     </div>
                   </div>
                   <div>
-                    <label className="block text-sm font-medium mb-1.5" style={{ color: '#1F3C5A' }}>Serviciu de interes</label>
+                    <label className="block text-sm font-medium mb-1.5" style={{ color: '#12372A' }}>Pentru ce serviciu?</label>
                     <select name="service" value={form.service} onChange={handleChange}
-                      className="w-full px-4 py-3 rounded-lg border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#3DAA3C] focus:border-transparent bg-white">
-                      <option value="">Selectează un serviciu...</option>
+                      className="w-full px-4 py-3 rounded-lg border border-primary/20 bg-white text-base focus:outline-none focus:ring-2 focus:ring-[#1E7A46] focus:border-transparent">
+                      <option value="">Alege un serviciu</option>
                       {SERVICES.map(({ id, title }) => <option key={id} value={id}>{title}</option>)}
-                      <option value="pachet">Pachet Complet</option>
+                      <option value="pachet">Mai multe servicii</option>
                     </select>
                   </div>
                   <div>
-                    <label className="block text-sm font-medium mb-1.5" style={{ color: '#1F3C5A' }}>Mesaj</label>
+                    <label className="block text-sm font-medium mb-1.5" style={{ color: '#12372A' }}>Mesaj</label>
                     <textarea name="message" value={form.message} onChange={handleChange} rows={4}
-                      className="w-full px-4 py-3 rounded-lg border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#3DAA3C] focus:border-transparent resize-none"
-                      placeholder="Descrie ce ai nevoie sau pune-ne orice întrebare..." />
+                      className="w-full px-4 py-3 rounded-lg border border-primary/20 bg-white text-base focus:outline-none focus:ring-2 focus:ring-[#1E7A46] focus:border-transparent resize-none"
+                      placeholder="De exemplu: curățenie după renovare, apartament cu 2 camere, în Mănăștur" />
                   </div>
                   {error && <p role="alert" className="text-sm text-red-600">{error}</p>}
                   <button type="submit" disabled={loading}
-                    className="w-full flex items-center justify-center gap-2 py-4 rounded-lg font-semibold text-white transition-all hover:brightness-110 disabled:opacity-70"
-                    style={{ backgroundColor: '#3DAA3C' }}>
+                    className="w-full flex items-center justify-center gap-2 py-4 rounded-full font-semibold text-white transition-all hover:brightness-110 disabled:opacity-70"
+                    style={{ backgroundColor: '#1E7A46' }}>
                     {loading
                       ? <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
                       : <><Send className="w-4 h-4" /> Trimite mesajul</>

@@ -11,7 +11,7 @@ export default function PrivacyPolicyPage() {
   const sections = [
     {
       id: 'intro',
-      title: '1. Introducere și Scop',
+      title: '1. Introducere și scop',
       icon: FileText,
       content: `Această Politică de Confidențialitate (denumită în continuare "Politica") descrie modul în care PWSG Group ("Compania", "noi", "nostru") colectează, utilizează, stochează și protejează datele personale ale clienților, vizitatorilor și altor persoane care interacționează cu serviciile noastre.
 
@@ -21,7 +21,7 @@ Prin utilizarea site-ului nostru și a serviciilor noastre, consimți la colecta
     },
     {
       id: 'data-collection',
-      title: '2. Datele Personale pe Care le Colectăm',
+      title: '2. Datele personale pe care le colectăm',
       icon: Database,
       content: `Colectăm următoarele categorii de date personale:
 
@@ -61,7 +61,7 @@ F. INFORMAȚII SUPLIMENTARE:
     },
     {
       id: 'data-usage',
-      title: '3. Cum Utilizăm Datele Tale',
+      title: '3. Cum utilizăm datele tale',
       icon: Zap,
       content: `Utilizăm datele personale colectate pentru următoarele scopuri:
 
@@ -101,7 +101,7 @@ F. SECURITATE:
     },
     {
       id: 'legal-basis',
-      title: '4. Baza Legală pentru Prelucrare',
+      title: '4. Baza legală pentru prelucrare',
       icon: Shield,
       content: `Prelucrăm datele tale personale pe baza următoarelor baze legale conform GDPR:
 
@@ -131,7 +131,7 @@ E. INTERES PUBLIC:
     },
     {
       id: 'cookies',
-      title: '5. Politica Privind Cookie-urile',
+      title: '5. Politica privind cookie-urile',
       icon: Cookie,
       content: `A. CE SUNT COOKIE-URILE?
 
@@ -236,7 +236,7 @@ H. DREPTURI PRIVIND COOKIE-URILE:
     },
     {
       id: 'data-sharing',
-      title: '6. Partajarea Datelor',
+      title: '6. Partajarea datelor',
       icon: Users,
       content: `A. CU CINE PARTAJĂM DATELE TALE:
 
@@ -284,7 +284,7 @@ D. NU VINDEM DATELE:
     },
     {
       id: 'data-security',
-      title: '7. Securitatea Datelor',
+      title: '7. Securitatea datelor',
       icon: Lock,
       content: `A. MĂSURI DE SECURITATE:
 
@@ -339,7 +339,7 @@ D. INCIDENTE DE SECURITATE:
     },
     {
       id: 'user-rights',
-      title: '8. Drepturile Tale Conform GDPR',
+      title: '8. Drepturile tale conform GDPR',
       icon: Eye,
       content: `Conform Regulamentului General privind Protecția Datelor (GDPR), ai următoarele drepturi:
 
@@ -407,7 +407,7 @@ Pentru a-ți exercita drepturile:
     },
     {
       id: 'data-retention',
-      title: '9. Retenția Datelor',
+      title: '9. Retenția datelor',
       icon: Clock,
       content: `A. PERIOADELE DE RETENȚIE:
 
@@ -461,7 +461,7 @@ D. EXCEPȚII LA ȘTERGERE:
     },
     {
       id: 'contact',
-      title: '10. Contact și Responsabil cu Protecția Datelor',
+      title: '10. Contact și responsabil cu protecția datelor',
       icon: AlertCircle,
       content: `A. RESPONSABIL CU PROTECȚIA DATELOR (DPO):
 
@@ -508,7 +508,7 @@ F. TIMP DE RĂSPUNS:
     },
     {
       id: 'third-party',
-      title: '11. Servicii și Linkuri Terțe',
+      title: '11. Servicii și linkuri terțe',
       icon: Users,
       content: `A. SERVICII TERȚE INTEGRATE:
 
@@ -553,7 +553,7 @@ D. PROTECȚIA DATELOR:
     },
     {
       id: 'children',
-      title: '12. Protecția Copiilor',
+      title: '12. Protecția copiilor',
       icon: Shield,
       content: `A. VÂRSTA MINIMĂ:
 
@@ -605,50 +605,38 @@ D. CONTACT:
     <div className="flex flex-col min-h-screen">
       <Header />
       <main className="flex-1 pt-20">
-        {/* Breadcrumb Navigation */}
-        <section className="bg-white border-b border-border/20">
-          <div className="max-w-5xl mx-auto px-4 sm:px-6  py-4">
-            <div className="flex items-center gap-2 text-sm font-paragraph text-foreground/60">
-              <Link to="/" className="hover:text-primary transition-colors">Acasă</Link>
-              <ChevronRight className="w-4 h-4" />
-              <span className="text-primary font-semibold">Politica de Confidențialitate</span>
-            </div>
-          </div>
-        </section>
-
         {/* Hero Section */}
-        <section className="py-16 bg-gradient-to-br from-primary/5 via-white to-accent/5">
-          <div className="max-w-5xl mx-auto px-4 sm:px-6 ">
+        <section className="page-top bg-background">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 ">
             <motion.div
-              initial={{ opacity: 0, y: -20 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
-              className="text-center"
+              
             >
-              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent/10 border border-accent/30 mb-6">
-                <Lock className="w-4 h-4 text-accent" />
-                <span className="text-accent font-semibold text-xs uppercase tracking-widest">Protecția Datelor</span>
-              </div>
-              <h1 className="text-4xl md:text-5xl font-heading font-bold text-primary mb-6 leading-tight">
-                Politica de Confidențialitate
+              <nav aria-label="Unde ești" className="text-sm text-muted-foreground mb-5">
+                <Link to="/" className="hover:text-accent">Acasă</Link> / <span className="text-primary">Politica de confidențialitate</span>
+              </nav>
+              <h1 className="t-h1 text-primary mb-5">
+                Politica de confidențialitate
               </h1>
-              <p className="text-lg text-foreground/70 max-w-3xl mx-auto font-paragraph leading-relaxed mb-8">
-                Confidențialitatea și securitatea datelor tale sunt prioritatea noastră. Citește cum colectăm, utilizăm și protejăm informațiile tale personale, inclusiv detalii complete despre utilizarea cookie-urilor.
+              <p className="t-lead text-muted-foreground max-w-3xl mb-6">
+                Aici găsești ce date colectăm, de ce și cum folosim cookie-urile.
               </p>
               <p className="text-sm text-foreground/50 font-paragraph">
-                📅 Ultima actualizare: 10 iunie 2026
+                Ultima actualizare: 10 iunie 2026
               </p>
             </motion.div>
           </div>
         </section>
 
         {/* Table of Contents */}
-        <section className="py-12 bg-white border-b border-border/30">
-          <div className="max-w-5xl mx-auto px-4 sm:px-6 ">
-            <h2 className="text-2xl font-heading font-bold text-primary mb-8">Cuprins</h2>
+        <section className="py-12 bg-white border-b border-primary/15">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 ">
+            <h2 className="t-h2 text-primary mb-8">Cuprins</h2>
             <motion.div
               variants={containerVariants}
-              initial="hidden"
+              initial={false}
               whileInView="visible"
               viewport={{ once: true }}
               className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"
@@ -664,7 +652,7 @@ D. CONTACT:
                       setTimeout(() => document.getElementById(section.id)?.scrollIntoView({ behavior: 'smooth' }), 100);
                     }}
                     variants={itemVariants}
-                    className="group flex items-center gap-3 p-4 rounded-lg hover:bg-accent/10 transition-all duration-300 border border-border/20 hover:border-accent/30 text-left"
+                    className="group flex items-center gap-3 p-4 rounded-lg hover:bg-accent/10 transition-all duration-300 border border-primary/15 hover:border-accent/30 text-left"
                   >
                     <Icon className="w-5 h-5 text-accent flex-shrink-0" />
                     <span className="font-paragraph text-sm text-foreground/70 group-hover:text-primary transition-colors">
@@ -679,10 +667,10 @@ D. CONTACT:
 
         {/* Main Content */}
         <section className="py-16 bg-white">
-          <div className="max-w-5xl mx-auto px-4 sm:px-6 ">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 ">
             <motion.div
               variants={containerVariants}
-              initial="hidden"
+              initial={false}
               whileInView="visible"
               viewport={{ once: true }}
               className="space-y-6"
@@ -703,13 +691,13 @@ D. CONTACT:
                           expandedSection === section.id ? null : section.id
                         )
                       }
-                      className="w-full group flex items-start justify-between p-6 rounded-xl border border-border/30 hover:border-accent/50 bg-white hover:bg-accent/5 transition-all duration-300 text-left"
+                      className="w-full group flex items-center justify-between gap-4 p-6 rounded-xl border border-primary/15 hover:border-accent/50 bg-white hover:bg-accent/5 transition-all duration-300 text-left"
                     >
-                      <div className="flex items-start gap-4">
+                      <div className="flex items-center gap-4">
                         <div className="p-3 rounded-lg bg-accent/10 group-hover:bg-accent/20 transition-all duration-300 flex-shrink-0">
                           <Icon className="w-5 h-5 text-accent" />
                         </div>
-                        <h3 className="text-lg font-heading font-bold text-primary group-hover:text-accent transition-colors">
+                        <h3 className="t-h3 text-primary group-hover:text-accent transition-colors">
                           {section.title}
                         </h3>
                       </div>
@@ -722,19 +710,12 @@ D. CONTACT:
                       </div>
                     </button>
 
-                    {isExpanded && (
-                      <motion.div
-                        initial={{ opacity: 0, height: 0 }}
-                        animate={{ opacity: 1, height: 'auto' }}
-                        exit={{ opacity: 0, height: 0 }}
-                        transition={{ duration: 0.3 }}
-                        className="mt-3 p-6 bg-secondary/50 rounded-xl border border-border/20"
-                      >
-                        <p className="font-paragraph text-foreground/80 leading-relaxed whitespace-pre-line">
+                    {/* Rămâne în pagină și când e închis, ca textul să poată fi găsit de motoarele de căutare. */}
+                    <div hidden={!isExpanded} className="mt-3 p-6 bg-secondary/50 rounded-xl border border-primary/15">
+                        <p className="font-paragraph text-foreground/80 leading-relaxed whitespace-pre-line max-w-3xl">
                           {section.content}
                         </p>
-                      </motion.div>
-                    )}
+                      </div>
                   </motion.div>
                 );
               })}
@@ -743,10 +724,10 @@ D. CONTACT:
         </section>
 
         {/* Important Notice */}
-        <section className="py-16 bg-gradient-to-r from-accent/10 to-accent/5 border-y border-accent/20">
-          <div className="max-w-5xl mx-auto px-4 sm:px-6 ">
+        <section className="py-16 bg-background">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 ">
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={false}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               className="bg-white rounded-2xl p-8 md:p-12 border-l-4 border-accent shadow-sm hover:shadow-md transition-shadow duration-300"
@@ -756,8 +737,8 @@ D. CONTACT:
                   <AlertCircle className="w-6 h-6 text-accent" />
                 </div>
                 <div>
-                  <h3 className="text-2xl font-heading font-bold text-primary mb-3">
-                    Notă Importantă
+                  <h3 className="t-h3 text-primary mb-3">
+                    Notă importantă
                   </h3>
                   <p className="font-paragraph text-foreground/80 leading-relaxed mb-4">
                     Această Politică de Confidențialitate este valabilă pentru toate serviciile oferite de PWSG Group și pentru site-ul nostru. Prin utilizarea serviciilor noastre, confirmați că ați citit și acceptat integral această politică. Dacă aveți întrebări sau nelămuriri, vă rugăm să ne contactați înainte de a utiliza serviciile.
@@ -773,28 +754,28 @@ D. CONTACT:
 
         {/* CTA Section */}
         <section className="py-24 bg-white">
-          <div className="max-w-5xl mx-auto px-4 sm:px-6  text-center">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 ">
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={false}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
             >
-              <h2 className="text-4xl md:text-5xl font-heading font-bold text-primary mb-6">
+              <h2 className="t-h2 text-primary mb-5">
                 Ai întrebări privind confidențialitatea?
               </h2>
-              <p className="text-lg text-foreground/70 mb-10 max-w-2xl mx-auto font-paragraph leading-relaxed">
+              <p className="t-lead text-muted-foreground mb-8 max-w-2xl">
                 Contactează-ne și vom clarifica orice nelămuriri privind protecția datelor și utilizarea cookie-urilor.
               </p>
-              <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
+              <div className="flex flex-col sm:flex-row gap-3 items-start">
                 <a
                   href="mailto:contact@pwsg-group.ro"
-                  className="inline-flex items-center gap-2 px-8 py-4 rounded-lg font-semibold text-white bg-accent hover:bg-accent/90 transition-all duration-300 hover:shadow-lg hover:shadow-accent/30 hover:-translate-y-0.5"
+                  className="btn-primary"
                 >
                   contact@pwsg-group.ro <ChevronRight className="w-4 h-4" />
                 </a>
                 <a
                   href="tel:0747075974"
-                  className="inline-flex items-center gap-2 px-8 py-4 rounded-lg font-semibold text-accent bg-accent/10 hover:bg-accent/20 border border-accent/30 transition-all duration-300"
+                  className="btn-outline"
                 >
                   <Phone className="w-4 h-4" /> 0747 075 974
                 </a>

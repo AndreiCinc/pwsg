@@ -1,32 +1,31 @@
 import { Image } from '@/components/ui/image';
-import { Award, ChevronRight, Eye, Heart, Target } from 'lucide-react';
+import { ChevronRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import Text from '@/components/Text';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import PhoneStrip from '@/components/PhoneStrip';
+import { wixImage } from '@/lib/services';
 
-const ABOUT_IMG = 'https://static.wixstatic.com/media/d99169_7388fedba3ab44e4ad8ffe1d05a1117b~mv2_d_4608_3072_s_4_2.jpg/v1/fill/w_900,h_580,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/d99169_7388fedba3ab44e4ad8ffe1d05a1117b~mv2_d_4608_3072_s_4_2.jpg';
-const CLEAN_IMG = 'https://static.wixstatic.com/media/d99169_52d1d64a2a084379a42689b9cb93866d~mv2_d_4608_3072_s_4_2.jpg/v1/fill/w_900,h_580,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/d99169_52d1d64a2a084379a42689b9cb93866d~mv2_d_4608_3072_s_4_2.jpg';
+const ABOUT_IMG = wixImage('d99169_52d1d64a2a084379a42689b9cb93866d~mv2_d_4608_3072_s_4_2.jpg', 960, 760);
+const STORY_IMG = wixImage('88f881_9e1900345be841f28538fbde439dab08~mv2.jpg', 960, 720);
 
 const values = [
   {
-    icon: Target,
-    title: 'Misiunea noastră',
-    desc: 'Vrem ca oamenii din Cluj-Napoca să nu mai piardă timp cu treburile casei, ale biroului sau ale curții. Ne ocupăm noi de ele, de la început până la sfârșit.',
+    title: 'Ce vrem',
+    desc: 'Să nu-ți mai pierzi sâmbăta cu treburile casei sau ale curții.',
   },
   {
-    icon: Eye,
-    title: 'Viziunea noastră',
-    desc: 'Să fim prima firmă la care te gândești în Cluj când ai nevoie de curățenie, spălătorie, administrare, o curte îngrijită sau deszăpezire.',
+    title: 'Unde vrem să ajungem',
+    desc: 'Să fim primul număr pe care îl suni în Cluj când ai ceva de rezolvat acasă sau la birou.',
   },
   {
-    icon: Heart,
-    title: 'Valorile noastre',
-    desc: 'Suntem corecți, punctuali și deschiși. Spunem mereu cum stau lucrurile și tratăm fiecare proprietate cu aceeași grijă.',
+    title: 'Vorbim deschis',
+    desc: 'Îți spunem de la început ce putem face și ce nu.',
   },
   {
-    icon: Award,
-    title: 'Calitate garantată',
-    desc: 'Folosim echipamente profesionale și produse certificate. Dacă ceva nu e bine, remediem fără discuții.',
+    title: 'Dacă nu e bine, reparăm',
+    desc: 'Ne spui ce nu ți-a plăcut și revenim să rezolvăm.',
   },
 ];
 
@@ -36,51 +35,43 @@ export default function Despre() {
       <Header />
       <main className="flex-1 pt-20">
         {/* Hero */}
-        <section className="py-16 lg:py-20 bg-white">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-16 items-center">
+        <section className="page-top bg-background">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-16 items-start">
             <div>
-              <p className="text-[#3DAA3C] font-medium text-sm uppercase tracking-widest mb-3">Cine suntem</p>
-              <h1 className="text-4xl lg:text-5xl font-bold mb-6 !leading-tight" style={{ color: '#1F3C5A' }}>
-                Partenerul tău de încredere în <span className="whitespace-nowrap">Cluj-Napoca</span>
+              <h1 className="t-h1 text-primary mb-6">
+                Suntem <span className="whitespace-nowrap">PWSG Group,</span> din <span className="whitespace-nowrap">Cluj-Napoca</span>
               </h1>
-              <p className="text-gray-600 leading-relaxed mb-5 text-lg">
-                PWSG Group este o firmă din Cluj-Napoca care se ocupă cu curățenie profesională, administrarea locuințelor în regim hotelier, spălătorie și curățătorie haine, amenajări spații verzi și deszăpezire.
+              <p className="t-lead text-muted-foreground mb-5">
+                Facem curățenie, administrăm locuințe în regim hotelier, spălăm lenjerii și textile, îngrijim curți și deszăpezim.
               </p>
-              <p className="text-gray-600 leading-relaxed mb-8">
-                Ne-am extins treptat ca să acoperim tot ce are nevoie o proprietate, la interior și la exterior, cu o singură echipă și un singur partener.
+              <p className="text-muted-foreground leading-relaxed mb-8">
+                <Text>Am pornit cu două servicii și le-am adăugat pe celelalte când ni le-au cerut clienții.</Text>
               </p>
               <Link
                 to="/contact"
-                className="inline-flex items-center gap-2 px-8 py-4 rounded-lg font-semibold text-white transition-all hover:brightness-110"
-                style={{ backgroundColor: '#3DAA3C' }}
+                className="btn-primary"
               >
-                Contactează-ne <ChevronRight className="w-4 h-4" />
+                Scrie-ne <ChevronRight className="w-4 h-4" />
               </Link>
             </div>
             <div className="relative">
-              <Image src={ABOUT_IMG} alt="Îngrijirea gazonului de către PWSG Group" className="rounded-2xl shadow-2xl w-full object-cover h-72 md:h-[500px]" />
+              <Image src={ABOUT_IMG} alt="Tunderea gazonului cu un tractoraș" className="block rounded-2xl w-full object-cover h-64 sm:h-80 md:h-[420px]" />
             </div>
           </div>
         </section>
 
         {/* Values */}
-        <section className="py-24" style={{ backgroundColor: '#F5F7F8' }}>
-          <div className="max-w-7xl mx-auto px-6">
-            <div className="text-center mb-14">
-              <p className="text-[#3DAA3C] font-medium text-sm uppercase tracking-widest mb-3">Valorile noastre</p>
-              <h2 className="text-4xl font-bold" style={{ color: '#1F3C5A' }}>Ce ne definește</h2>
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-              {values.map(({ icon: Icon, title, desc }) => (
-                <div key={title} className="bg-white rounded-2xl p-8 shadow-sm text-center">
-                  <div className="w-14 h-14 rounded-full flex items-center justify-center mx-auto mb-5" style={{ backgroundColor: '#EAF7F1' }}>
-                    <Icon className="w-7 h-7" style={{ color: '#3DAA3C' }} />
-                  </div>
-                  <h3 className="text-base font-semibold mb-3" style={{ color: '#1F3C5A' }}>{title}</h3>
-                  <p className="text-gray-600 text-sm leading-relaxed">{desc}</p>
+        <section className="py-20 lg:py-28 bg-primary text-white">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6">
+            <h2 className="t-h2 mb-12">La ce ținem</h2>
+            <dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-14 gap-y-10">
+              {values.map(({ title, desc }) => (
+                <div key={title} className="border-t border-white/25 pt-6">
+                  <dt className="t-h3 mb-2">{title}</dt>
+                  <dd className="text-white/75 leading-relaxed"><Text>{desc}</Text></dd>
                 </div>
               ))}
-            </div>
+            </dl>
           </div>
         </section>
 
@@ -88,57 +79,24 @@ export default function Despre() {
         <section className="py-24 bg-white">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-16 items-center">
             <div>
-              <Image src={CLEAN_IMG} alt="Întreținere spații verzi PWSG Group" className="rounded-2xl shadow-xl w-full object-cover h-72 md:h-[420px]" />
+              <Image src={STORY_IMG} loading="lazy" alt="Pavaj spălat sub presiune" className="rounded-2xl w-full object-cover h-72 md:h-[420px]" />
             </div>
             <div>
-              <p className="text-[#3DAA3C] font-medium text-sm uppercase tracking-widest mb-3">Povestea noastră</p>
-              <h2 className="text-3xl font-bold mb-5" style={{ color: '#1F3C5A' }}>De la curățenie la servicii complete</h2>
-              <p className="text-gray-600 leading-relaxed mb-4">
-                Am început cu servicii de curățenie și amenajare spații verzi în Cluj-Napoca. În timp, tot mai mulți clienți ne-au întrebat dacă îi putem ajuta și cu alte nevoi ale proprietății lor.
+              <h2 className="t-h2 mb-5" style={{ color: '#12372A' }}>Cum am ajuns la cinci servicii</h2>
+              <p className="text-muted-foreground leading-relaxed mb-4">
+                <Text>Am început cu curățenie și spații verzi, în Cluj-Napoca. În timp, clienții ne-au întrebat dacă îi putem ajuta și cu altele.</Text>
               </p>
-              <p className="text-gray-600 leading-relaxed mb-4">
-                Așa am adăugat, pe rând, administrarea în regim hotelier, spălătoria și curățătoria de haine și deszăpezirea.
+              <p className="text-muted-foreground leading-relaxed mb-4">
+                Așa am adăugat, pe rând, administrarea în regim hotelier, spălătoria și deszăpezirea.
               </p>
-              <p className="text-gray-600 leading-relaxed">
-                Astăzi clienții noștri pot rezolva totul cu o singură echipă, fără să caute câte o firmă pentru fiecare serviciu.
+              <p className="text-muted-foreground leading-relaxed">
+                Azi facem cinci lucruri și poți să ne chemi pentru unul singur sau pentru toate.
               </p>
             </div>
           </div>
         </section>
 
-        {/* Stats */}
-        <section className="py-20" style={{ backgroundColor: '#1F3C5A' }}>
-          <div className="max-w-7xl mx-auto px-6">
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
-              {[
-                { number: '100+', label: 'Clienți mulțumiți' },
-                { number: '5★', label: 'Rating mediu' },
-                { number: '24/7', label: 'Disponibilitate' },
-                { number: '5', label: 'Servicii într-un singur loc' },
-              ].map(({ number, label }) => (
-                <div key={label}>
-                  <p className="text-4xl font-bold mb-2" style={{ color: '#3DAA3C' }}>{number}</p>
-                  <p className="text-white/75 text-sm">{label}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* CTA */}
-        <section className="py-20 bg-white text-center">
-          <div className="max-w-xl mx-auto px-6">
-            <h2 className="text-3xl font-bold mb-5" style={{ color: '#1F3C5A' }}>Hai să colaborăm</h2>
-            <p className="text-gray-600 mb-8">Sună-ne sau trimite-ne un mesaj și îți spunem concret ce putem face pentru proprietatea ta.</p>
-            <Link
-              to="/contact"
-              className="inline-flex items-center gap-2 px-8 py-4 rounded-lg font-semibold text-white transition-all hover:brightness-110"
-              style={{ backgroundColor: '#3DAA3C' }}
-            >
-              Contactează-ne <ChevronRight className="w-4 h-4" />
-            </Link>
-          </div>
-        </section>
+        <PhoneStrip title="Ai ceva de rezolvat?" text="Povestește-ne pe scurt și îți spunem cum te putem ajuta." />
       </main>
       <Footer />
     </div>

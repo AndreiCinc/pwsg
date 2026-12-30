@@ -9,17 +9,17 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import { PHONE_LIST } from '@/lib/contact';
+import { PHONE_LIST, quoteLink } from '@/lib/contact';
 
 const navLinks = [
   { path: '/', label: 'Acasă' },
   { path: '/servicii', label: 'Servicii' },
-  { path: '/despre', label: 'Despre' },
+  { path: '/despre', label: 'Despre noi' },
   { path: '/contact', label: 'Contact' },
 ];
 
 // Ancora duce la formular chiar și când ești deja pe pagina de contact.
-const FORM_LINK = '/contact#formular';
+const FORM_LINK = quoteLink();
 
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -27,11 +27,11 @@ export default function Header() {
 
   const linkClass = (path: string) =>
     `rounded-lg font-medium transition-colors duration-300 ${
-      pathname === path ? 'bg-primary/10 text-primary' : 'text-foreground/70 hover:text-primary hover:bg-primary/5'
+      (path === '/servicii' ? pathname.startsWith(path) || pathname === '/admin-airbnb' : pathname === path) ? 'bg-primary/10 text-primary' : 'text-foreground/70 hover:text-primary hover:bg-primary/5'
     }`;
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-b border-border shadow-sm">
+    <header className="fixed top-0 left-0 right-0 z-50 bg-background/95 backdrop-blur-md border-b border-primary/10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <div className="flex items-center justify-between h-[79px]">
           <Logo />
@@ -62,9 +62,9 @@ export default function Header() {
             </div>
             <Link
               to={FORM_LINK}
-              className="hidden md:inline-flex items-center gap-2 bg-accent hover:brightness-110 text-white text-sm font-semibold rounded-lg px-6 py-2.5 shadow-md shadow-accent/20 transition-all"
+              className="hidden md:inline-flex items-center gap-2 bg-accent hover:bg-primary text-white text-sm font-semibold rounded-full px-6 py-2.5 transition-colors"
             >
-              Consultație <ArrowRight className="w-4 h-4" />
+              Cere o ofertă <ArrowRight className="w-4 h-4" />
             </Link>
             <button
               onClick={() => setIsMenuOpen(!isMenuOpen)}
@@ -79,7 +79,7 @@ export default function Header() {
 
         {isMenuOpen && (
           <motion.nav
-            className="lg:hidden pb-6 border-t border-border pt-4 max-h-[calc(100vh-80px)] overflow-y-auto"
+            className="lg:hidden pb-6 border-t border-border pt-4 max-h-[calc(100dvh-80px)] overflow-y-auto"
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.2 }}
@@ -104,9 +104,9 @@ export default function Header() {
               <Link
                 to={FORM_LINK}
                 onClick={() => setIsMenuOpen(false)}
-                className="flex items-center justify-center gap-2 bg-accent text-white font-semibold rounded-lg mt-3 py-3"
+                className="flex items-center justify-center gap-2 bg-accent text-white font-semibold rounded-full mt-3 py-3"
               >
-                Consultație gratuită <ArrowRight className="w-4 h-4" />
+                Cere o ofertă <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
           </motion.nav>

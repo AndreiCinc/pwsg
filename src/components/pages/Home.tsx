@@ -1,154 +1,113 @@
 import Footer from '@/components/Footer';
+import Text from '@/components/Text';
 import Header from '@/components/Header';
+import PhoneStrip from '@/components/PhoneStrip';
 import ServiceImage from '@/components/ServiceImage';
-import { Image } from '@/components/ui/image';
-import { WHATSAPP_URL } from '@/lib/contact';
+import { quoteLink } from '@/lib/contact';
 import { SERVICES } from '@/lib/services';
-import { ChevronRight, Clock, Layers, MessageCircle, Shield, Star, Users } from 'lucide-react';
+import { ArrowUpRight, Star } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
-const HERO_IMG = "https://static.wixstatic.com/media/88f881_a3a976e03c9544239af781068a3bbde1~mv2.jpg/v1/fill/w_1760,h_1080,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/88f881_a3a976e03c9544239af781068a3bbde1~mv2.jpg";
-
-const stats = [
-  { number: '100+', label: 'Clienți mulțumiți' },
-  { number: '24/7', label: 'Disponibilitate' },
-  { number: '5★', label: 'Rating mediu' },
-  { number: '4+ ani', label: 'Experiență în domeniu' },
+const steps = [
+  { title: 'Ne spui ce ai de făcut', desc: 'La telefon, pe WhatsApp sau prin formular. Câteva poze ajută mult.' },
+  { title: 'Îți facem o ofertă', desc: 'Îți spunem ce include și cât costă, ca să știi la ce să te aștepți.' },
+  { title: 'Stabilim ziua și ne apucăm', desc: 'Fixăm împreună ziua și ora și ne ținem de ele.' },
 ];
 
-const whyUs = [
-  { icon: Layers, title: 'Toate serviciile, o echipă', desc: 'Curățenie, administrare, spălătorie, spații verzi și deszăpezire, coordonate de aceeași firmă.' },
-  { icon: Shield, title: 'Siguranță & Legalitate', desc: 'Lucrăm legal, cu documentație completă, și tratăm fiecare proprietate cu grijă.' },
-  { icon: Clock, title: 'Promptitudine', desc: 'Răspundem repede și respectăm programul stabilit, la fiecare serviciu.' },
-  { icon: Users, title: 'Echipă Profesionistă', desc: 'Personal calificat și verificat, atent la fiecare detaliu.' },
+const promises = [
+  { title: 'Un singur loc unde suni', desc: 'Ai nevoie și de curățenie, și de cineva pentru curte? Vorbești tot cu noi.' },
+  { title: 'Cu acte în regulă', desc: 'Lucrăm legal și îți dăm documentele de care ai nevoie.' },
+  { title: 'Oameni verificați', desc: 'Știm pe cine trimitem la tine acasă.' },
 ];
 
-// Se completează doar cu recenzii reale; cât timp lista e goală, secțiunea nu apare.
-const testimonials: { text: string; name: string; role: string; rating: number }[] = [];
+// Se completează doar cu recenzii reale, cu sursa lor; cât timp lista e goală, secțiunea nu apare.
+const testimonials: { text: string; name: string; source: string; rating: number }[] = [];
 
 export default function Home() {
   return (
     <div className="flex flex-col min-h-screen">
       <Header />
       <main className="flex-1 pt-20">
-        {/* Hero */}
-        <section className="relative flex items-center min-h-[600px] lg:min-h-[calc(100vh-80px)] py-16">
-          <Image src={HERO_IMG} alt="Proprietate îngrijită de PWSG Group" className="absolute inset-0 w-full h-full object-cover" />
-          <div className="absolute inset-0 bg-gradient-to-r from-[rgba(10,22,38,0.85)] via-[rgba(10,22,38,0.6)] to-[rgba(10,22,38,0.25)]" />
-          <div className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-accent to-transparent" />
-
-          <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 w-full">
-            <div className="max-w-3xl">
-              <span className="inline-block px-4 py-1.5 rounded-full text-xs font-bold mb-6 tracking-wider uppercase bg-accent text-white">
-                Proprietatea ta, prioritatea noastră
-              </span>
-              <h1 className="text-4xl sm:text-5xl lg:text-7xl font-bold text-white !leading-[1.1] mb-6">
-                Servicii complete <span className="text-accent">pentru proprietatea ta</span>
-              </h1>
-              <p className="text-white/85 text-base lg:text-lg leading-relaxed mb-10 max-w-2xl">
-                Curățenie profesională, administrare în regim hotelier, spălătorie și curățătorie haine, amenajări spații verzi și deszăpezire. O singură echipă pentru toate nevoile proprietății tale.
+        <section className="bg-background">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-6 lg:pt-8 pb-8">
+            <h1 className="t-hero text-primary">
+              De la praf la zăpadă, <span className="text-accent block">ne ocupăm noi.</span>
+            </h1>
+            <div className="mt-8 flex flex-col lg:flex-row lg:items-end justify-between gap-8">
+              <p className="t-lead text-muted-foreground max-w-2xl">
+                <Text>Curățenie, administrare în regim hotelier, spălătorie, spații verzi și deszăpezire în Cluj-Napoca. Ne spui ce ai de făcut și ne apucăm de treabă.</Text>
               </p>
-              <div className="flex flex-col sm:flex-row gap-4">
-                <Link to="/servicii" className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-lg font-semibold text-white bg-accent transition-all hover:brightness-110 shadow-lg">
-                  Vezi serviciile <ChevronRight className="w-4 h-4" />
-                </Link>
-                <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-lg font-semibold text-white bg-white/10 backdrop-blur-sm border border-white/40 hover:bg-white/20 transition-all">
-                  <MessageCircle className="w-4 h-4" /> Scrie-ne pe WhatsApp
-                </a>
-              </div>
+              <Link to={quoteLink()} className="btn-primary flex-shrink-0 self-start lg:self-auto">Cere o ofertă <ArrowUpRight className="w-4 h-4" /></Link>
             </div>
           </div>
-        </section>
 
-        {/* Stats bar */}
-        <section className="bg-white">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8">
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
-              {stats.map(({ number, label }) => (
-                <div key={label}>
-                  <p className="text-3xl font-bold text-accent">{number}</p>
-                  <p className="text-gray-600 text-sm mt-1">{label}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Services */}
-        <section className="py-20 lg:py-24 bg-[#F5F7F8]">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6">
-            <div className="mb-12">
-              <p className="text-accent font-medium text-sm uppercase tracking-widest mb-3">Ce oferim</p>
-              <h2 className="text-3xl md:text-5xl font-bold text-primary">Serviciile noastre</h2>
-              <p className="text-gray-600 mt-4 max-w-2xl leading-relaxed">Soluții profesionale adaptate nevoilor tale, pentru interior și exterior.</p>
-            </div>
-            <div className="flex flex-wrap justify-center gap-6">
-              {SERVICES.map((service) => (
-                <Link
-                  key={service.id}
-                  to={`/servicii#${service.id}`}
-                  className="group flex flex-col bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 w-full sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)]"
-                >
-                  <div className="overflow-hidden h-56">
-                    <ServiceImage service={service} className="group-hover:scale-105 transition-transform duration-500" />
-                  </div>
-                  <div className="p-7 flex flex-col flex-1">
-                    <h3 className="font-semibold text-lg mb-3 text-primary">{service.title}</h3>
-                    <p className="text-gray-600 text-sm leading-relaxed mb-5">{service.short}</p>
-                    <span className="mt-auto inline-flex items-center gap-1 text-sm font-semibold text-accent">
-                      Află mai mult <ChevronRight className="w-4 h-4" />
+          <nav aria-label="Servicii" className="max-w-[100rem] mx-auto px-4 sm:px-6 pb-16 lg:pb-24">
+            <ul className="flex flex-col md:flex-row gap-2 md:gap-3 md:h-[460px]">
+              {SERVICES.map((service, i) => (
+                <li key={service.id} className="panel h-28 md:h-full md:w-0 md:min-w-0 grow md:transition-[flex-grow] md:duration-300 md:hover:grow-[1.45] md:focus-within:grow-[1.45]" style={{ animationDelay: `${i * 70}ms` }}>
+                  <Link to={service.path} className="group relative block h-full overflow-hidden rounded-2xl bg-[#B9CDBB]">
+                    <ServiceImage service={service} width={640} height={720} eager className="absolute inset-0" />
+                    <span className="absolute inset-0 bg-gradient-to-t md:bg-gradient-to-b from-primary/90 via-primary/20 to-transparent" />
+                    <span className="absolute inset-x-0 bottom-0 md:bottom-auto md:top-0 p-4 md:p-5 flex items-end justify-between gap-2 text-white">
+                      <span className="text-xl font-bold tracking-tight whitespace-nowrap md:text-base lg:text-xl xl:text-2xl">{service.name}</span>
+                      <ArrowUpRight className="w-5 h-5 flex-shrink-0 mb-1 md:hidden lg:block transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                     </span>
-                  </div>
-                </Link>
+                  </Link>
+                </li>
               ))}
-            </div>
+            </ul>
+          </nav>
+        </section>
+
+        <section className="bg-primary text-white py-20 lg:py-28">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6">
+            <h2 className="t-h2 max-w-3xl">Trei pași și scapi de o grijă.</h2>
+            <ol className="grid grid-cols-1 md:grid-cols-3 gap-10 mt-12">
+              {steps.map(({ title, desc }, i) => (
+                <li key={title} className="border-t border-white/25 pt-6">
+                  <span className="t-h2 text-lime">{i + 1}</span>
+                  <h3 className="t-h3 mt-4 mb-2">{title}</h3>
+                  <p className="text-white/75 leading-relaxed"><Text>{desc}</Text></p>
+                </li>
+              ))}
+            </ol>
           </div>
         </section>
 
-        {/* Why us */}
-        <section className="py-20 lg:py-24 bg-white">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6">
-            <div className="mb-12">
-              <p className="text-accent font-medium text-sm uppercase tracking-widest mb-3">De ce noi</p>
-              <h2 className="text-3xl md:text-5xl font-bold text-primary">De ce să alegi PWSG Group</h2>
-              <p className="text-gray-600 mt-4 max-w-2xl leading-relaxed">Profesionalism și transparență, indiferent de serviciul ales.</p>
-            </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-              {whyUs.map(({ icon: Icon, title, desc }) => (
-                <div key={title} className="bg-[#F5F7F8] rounded-2xl p-7">
-                  <div className="w-14 h-14 rounded-full flex items-center justify-center mb-5 bg-[#E3F3E3]">
-                    <Icon className="w-7 h-7 text-accent" />
-                  </div>
-                  <h3 className="font-semibold text-lg mb-3 text-primary">{title}</h3>
-                  <p className="text-gray-600 text-sm leading-relaxed">{desc}</p>
+        <section className="bg-white py-20 lg:py-28">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-2 gap-12">
+            <h2 className="t-h2 text-primary">Tu ai casa. Noi avem grijă de ea.</h2>
+            <dl className="divide-y divide-primary/15">
+              {promises.map(({ title, desc }) => (
+                <div key={title} className="py-6 first:pt-0">
+                  <dt className="t-h3 text-primary mb-2">{title}</dt>
+                  <dd className="text-muted-foreground leading-relaxed"><Text>{desc}</Text></dd>
                 </div>
               ))}
-            </div>
+            </dl>
           </div>
         </section>
 
-        {/* Testimonials */}
         {testimonials.length > 0 && (
-          <section className="py-20 lg:py-24 bg-primary">
+          <section className="bg-white pb-20 lg:pb-28">
             <div className="max-w-7xl mx-auto px-4 sm:px-6">
-              <h2 className="text-3xl md:text-5xl font-bold text-white mb-12">Ce spun clienții noștri</h2>
+              <h2 className="t-h2 text-primary mb-12">Ce spun clienții</h2>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                {testimonials.map(({ text, name, role, rating }) => (
-                  <div key={name} className="bg-white/10 rounded-2xl p-7">
-                    <div className="flex gap-1 mb-5">
-                      {Array.from({ length: rating }).map((_, i) => (
-                        <Star key={i} className="w-5 h-5 fill-yellow-400 text-yellow-400" />
-                      ))}
+                {testimonials.map(({ text, name, source, rating }) => (
+                  <figure key={name} className="bg-background rounded-2xl p-7">
+                    <div className="flex gap-1 mb-5" role="img" aria-label={`${rating} din 5 stele`}>
+                      {Array.from({ length: rating }).map((_, i) => <Star key={i} className="w-5 h-5 fill-accent text-accent" />)}
                     </div>
-                    <p className="text-white/85 italic leading-relaxed mb-6">„{text}”</p>
-                    <p className="font-semibold text-white">{name}</p>
-                    <p className="text-white/60 text-sm mt-1">{role}</p>
-                  </div>
+                    <blockquote className="text-primary leading-relaxed mb-6">„{text}”</blockquote>
+                    <figcaption className="text-sm text-muted-foreground"><strong className="text-primary">{name}</strong>, {source}</figcaption>
+                  </figure>
                 ))}
               </div>
             </div>
           </section>
         )}
+
+        <PhoneStrip title="Sună direct unde trebuie." text="Fiecare număr are serviciile lui, așa că vorbești din prima cu cine se pricepe." />
       </main>
       <Footer />
     </div>

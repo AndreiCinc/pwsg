@@ -2,28 +2,45 @@
 import { SEO } from '@wix/seo/components';
 import { loadSEOTagsServiceConfig } from '@wix/seo/services';
 import AppRouter from "@/components/Router";
+import { logoImage } from "@/lib/services";
+import { buildSeoTags, normalizePath, PAGE_META } from "@/lib/seo";
 import "@wix/wix-vibe-plugins/plugins-vars.css";
 import "@wix/wix-vibe-plugins/plugins-theme.css";
 import "@/styles/global.css";
 
-const seoTagsServiceConfig = await loadSEOTagsServiceConfig({
-  pageUrl: Astro.url.href,
-  itemData: {
-    pageName: 'Home',
-  },
+const path = normalizePath(Astro.url.pathname);
+
+if (path === '/regim-hotelier') {
+  return Astro.redirect('/admin-airbnb', 301);
+}
+if (!PAGE_META[path]) {
+  Astro.response.status = 404;
+}
+
+// În spatele proxy-ului Wix cererea ajunge pe http, dar site-ul public e pe https.
+const isLocal = ['localhost', '127.0.0.1'].includes(Astro.url.hostname);
+const origin = isLocal ? Astro.url.origin : `https://${Astro.url.host}`;
+
+const { tags } = await loadSEOTagsServiceConfig({
+  pageUrl: origin + path,
+  itemData: { pageName: PAGE_META[path]?.title ?? 'PWSG Group' },
 });
+const seoTagsServiceConfig = { tags: buildSeoTags(path, origin, tags as any) as typeof tags };
 ---
 
 <html lang="ro" class="w-full h-full">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>PWSG Group</title>
-    <SEO.Tags seoTagsServiceConfig={seoTagsServiceConfig} slot="seo-tags" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#12372A" />
+    <link rel="icon" type="image/png" href={logoImage(192)} />
+    <link rel="apple-touch-icon" href={logoImage(180)} />
+    <link rel="preconnect" href="https://static.wixstatic.com" />
+    <SEO.Tags seoTagsServiceConfig={seoTagsServiceConfig} />
   </head>
   <body class="w-full h-full">
     <div id="root" class="w-full h-full">
-      <AppRouter client:only="react" />
+      <AppRouter client:load url={Astro.url.pathname + Astro.url.search} />
     </div>
   </body>
 </html>

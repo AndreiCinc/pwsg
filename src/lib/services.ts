@@ -1,102 +1,158 @@
-import { Building2, Shirt, Snowflake, Sparkles, Trees, type LucideIcon } from 'lucide-react';
 import { PHONES } from '@/lib/contact';
 
 export interface Service {
   id: string;
+  /** Pagina serviciului. */
+  path: string;
   title: string;
-  icon: LucideIcon;
-  /** Fără imagine se afișează un panou cu iconița serviciului. */
-  img?: string;
+  /** Nume scurt pentru panouri și meniuri. */
+  name: string;
+  /** ID-ul imaginii din Wix Media. Fără el se afișează ilustrația. */
+  imageId?: string;
+  imageAlt: string;
   short: string;
   desc: string;
   features: string[];
+  /** Situații în care ne cheamă lumea. */
+  when: string[];
+  /** Ce ajută să știm ca să facem oferta. */
+  brief: string[];
   phone: { display: string; href: string };
-  detailsPath?: string;
 }
 
 // Ordinea de aici este ordinea în care apar serviciile în tot site-ul.
 export const SERVICES: Service[] = [
   {
     id: 'curatenie',
-    title: 'Curățenie & Întreținere Profesională',
-    icon: Sparkles,
-    img: 'https://static.wixstatic.com/media/5d213c151f9a41259084a8a85041a42b.jpg/v1/fill/w_900,h_620,fp_0.50_0.50,q_85,usm_0.66_1.00_0.01,enc_auto/5d213c151f9a41259084a8a85041a42b.jpg',
-    short: 'Curățenie pentru locuințe, birouri și spații comerciale, periodică, generală sau după renovare.',
-    desc: 'Oferim servicii de curățenie pentru locuințe, birouri, spații comerciale și proprietăți turistice. Fie că ai nevoie de curățenie periodică, generală sau post-renovare, echipa noastră este pregătită.',
+    path: '/servicii/curatenie',
+    title: 'Curățenie și întreținere',
+    name: 'Curățenie',
+    imageId: '5d213c151f9a41259084a8a85041a42b.jpg',
+    imageAlt: 'Găleată cu produse și ustensile de curățenie',
+    short: 'Facem curat acasă, la birou sau în magazin, o dată sau cu program fix.',
+    desc: 'Facem curățenie în locuințe, birouri, spații comerciale și cazări din Cluj-Napoca. Ne poți chema pentru o curățenie generală, după renovare sau regulat, cu program stabilit.',
     features: [
-      'Curățenie generală și de întreținere periodică',
-      'Curățenie post-renovare și post-construcție',
-      'Curățenie birouri și spații comerciale',
-      'Dezinfecție profesională cu produse certificate',
-      'Spații industriale, parcări și zone speciale',
+      'Curățenie generală și de întreținere',
+      'Curățenie după renovare sau construcție',
+      'Birouri și spații comerciale',
+      'Dezinfecție cu produse certificate',
+      'Hale, spații industriale și parcări',
       'Spălare sub presiune pentru pavaje, terase și fațade',
     ],
+    when: [
+      'Au plecat meșterii și a rămas praful.',
+      'Te muți și vrei să intri într-o casă curată.',
+      'Ai un birou de care nu are cine să se ocupe seara.',
+      'Terasa sau pavajul s-au înnegrit peste iarnă.',
+    ],
+    brief: ['Ce fel de spațiu este și cam câți metri pătrați are', 'Dacă e o curățenie generală, după renovare sau regulată', 'Zona din oraș și ziua care ți-ar conveni'],
     phone: PHONES.cleaning,
   },
   {
     id: 'administrare',
-    title: 'Administrare Regim Hotelier',
-    icon: Building2,
-    img: 'https://static.wixstatic.com/media/88f881_266d2806ab7544748020b1b4f988a226~mv2.png?originWidth=768&originHeight=576',
-    short: 'Rezervări, comunicare cu oaspeții, check-in și curățenie pentru proprietatea ta închiriată în regim hotelier.',
-    desc: 'Servicii complete de administrare pentru proprietăți în regim hotelier. Ne ocupăm de operațiunile zilnice, de comunicarea cu oaspeții și de optimizarea veniturilor.',
+    path: '/admin-airbnb',
+    title: 'Administrare în regim hotelier',
+    name: 'Administrare',
+    imageId: '88f881_266d2806ab7544748020b1b4f988a226~mv2.png',
+    imageAlt: 'Apartament luminos pregătit pentru oaspeți',
+    short: 'Ținem calendarul, vorbim cu oaspeții și pregătim locuința pentru următoarea cazare.',
+    desc: 'Închiriezi în regim hotelier și nu mai ai timp de mesaje, chei și curățenie? Le preluăm noi, iar tu vezi în rapoarte cum merge.',
     features: [
-      'Gestionare rezervări și calendar',
-      'Comunicare cu oaspeții',
+      'Rezervări și calendar',
+      'Mesajele oaspeților',
       'Check-in și check-out',
-      'Rapoarte financiare detaliate',
-      'Optimizare prețuri și ocupare',
-      'Coordonare servicii auxiliare',
+      'Rapoarte cu încasări și cheltuieli',
+      'Actualizarea prețurilor',
+      'Curățenie și lenjerie între cazări',
     ],
+    when: [],
+    brief: [],
     phone: PHONES.hosting,
-    detailsPath: '/admin-airbnb',
   },
   {
     id: 'spalatorie',
-    title: 'Servicii de Spălătorie / Curățătorie Haine',
-    icon: Shirt,
-    short: 'Spălare, curățare și călcare pentru haine, lenjerii, prosoape, perdele și alte textile.',
-    desc: 'Servicii complete de spălătorie, curățătorie și călcătorie pentru haine, lenjerie de pat, prosoape, perdele și alte textile, atât pentru persoane fizice, cât și pentru firme.',
+    path: '/servicii/spalatorie',
+    title: 'Servicii de spălătorie',
+    name: 'Spălătorie',
+    imageAlt: 'Ilustrație cu lenjerii și prosoape puse la uscat',
+    short: 'Spălăm și călcăm lenjerii, prosoape, perdele și alte textile.',
+    desc: 'Lenjerii, prosoape sau perdele: le spălăm, le uscăm și le călcăm, ca să le primești gata de folosit. Lucrăm și cu persoane fizice, și cu firme din Cluj-Napoca.',
     features: [
-      'Spălare și curățare haine',
-      'Spălare, uscare și călcare lenjerie de pat',
-      'Prosoape, perdele și alte textile',
-      'Tratamente speciale pentru pete dificile',
-      'Ambalare și etichetare profesională',
+      'Spălarea, uscarea și călcarea lenjeriei de pat',
+      'Spălarea prosoapelor',
+      'Spălarea perdelelor și a altor textile',
+      'Tratarea petelor dificile',
+      'Ambalare și etichetare',
     ],
+    when: [
+      'Muntele de lenjerii a câștigat și weekendul ăsta.',
+      'Ai o pată pe care mașina de acasă nu o mai scoate.',
+      'Vrei perdelele curate, fără să le calci tu.',
+      'Ai o pensiune, un salon sau un restaurant cu multe textile.',
+    ],
+    brief: ['Ce ai de spălat și cam cât', 'Dacă sunt pete sau materiale mai delicate', 'Până când ai nevoie de ele'],
     phone: PHONES.laundry,
   },
   {
     id: 'spatii-verzi',
-    title: 'Amenajări Spații Verzi',
-    icon: Trees,
-    img: 'https://static.wixstatic.com/media/88f881_20cd43317a83448fa80dcf358fa07a44~mv2.png/v1/fill/w_900,h_620,fp_0.50_0.50,q_85,usm_0.66_1.00_0.01,enc_auto/88f881_20cd43317a83448fa80dcf358fa07a44~mv2.png',
-    short: 'Întreținere gazon, tundere arbori, amenajări peisagistice și sisteme de irigare.',
-    desc: 'Curtea ta merită mai mult! Oferim servicii complete de amenajare și întreținere a spațiilor verzi, de la gazon și arbori decorativi la sisteme de irigare și pavaje.',
+    path: '/servicii/spatii-verzi',
+    title: 'Amenajări spații verzi',
+    name: 'Spații verzi',
+    imageId: 'd99169_7388fedba3ab44e4ad8ffe1d05a1117b~mv2_d_4608_3072_s_4_2.jpg',
+    imageAlt: 'Tunderea ierbii cu foarfeca de grădină',
+    short: 'Tundem gazonul, modelăm gardul viu, plantăm și montăm irigații.',
+    desc: 'De la un gazon scăpat de sub control la o curte refăcută de la zero. Tundem, plantăm, montăm irigații și ne putem ocupa de întreținere tot sezonul, în Cluj-Napoca.',
     features: [
-      'Tuns și întreținere gazon regulată',
-      'Tundere și modelare arbori, arbuști, gard viu',
-      'Amenajări peisagistice personalizate',
-      'Instalare și întreținere sisteme de irigare',
+      'Tunsul și întreținerea gazonului',
+      'Tunderea arborilor, arbuștilor și a gardului viu',
+      'Amenajări peisagistice',
+      'Montarea și întreținerea sistemelor de irigare',
       'Tratamente fitosanitare sezoniere',
-      'Plantări și reamenajări complete',
+      'Plantări și reamenajarea curții',
     ],
+    when: [
+      'Iarba a crescut mai repede decât timpul tău liber.',
+      'Ai casă nouă și, deocamdată, doar pământ în jurul ei.',
+      'Te-ai săturat să uzi cu furtunul în fiecare seară.',
+      'Gardul viu a uitat ce formă avea.',
+    ],
+    brief: ['Cam ce suprafață are curtea', 'Ce vrei: întreținere, plantări, irigații sau o amenajare nouă', 'O poză cu locul, dacă poți, pe WhatsApp'],
     phone: PHONES.cleaning,
   },
   {
     id: 'deszapezire',
+    path: '/servicii/deszapezire',
     title: 'Deszăpezire',
-    icon: Snowflake,
-    img: 'https://static.wixstatic.com/media/656345a4b3cc41e98c007cebf2a8a0e4.jpg/v1/fill/w_900,h_620,fp_0.50_0.50,q_85,usm_0.66_1.00_0.01,enc_auto/656345a4b3cc41e98c007cebf2a8a0e4.jpg',
-    short: 'Intervenții rapide pentru alei, parcări și curți, la cerere sau pe bază de contract sezonier.',
-    desc: 'Servicii rapide și eficiente de deszăpezire pentru proprietăți rezidențiale, comerciale și industriale. Intervenim prompt chiar și în condiții meteorologice extreme.',
+    name: 'Deszăpezire',
+    imageId: '656345a4b3cc41e98c007cebf2a8a0e4.jpg',
+    imageAlt: 'Zăpadă curățată cu lopata',
+    short: 'Curățăm zăpada de pe alei, din parcări și din curți, la cerere sau cu contract pe sezon.',
+    desc: 'Când ninge, ai altele pe cap decât lopata. Curățăm accesul la case, blocuri, magazine și hale din Cluj-Napoca și împrăștiem material antiderapant.',
     features: [
       'Deszăpezire manuală și mecanizată',
-      'Intervenție rapidă în aceeași zi',
-      'Împrăștiere materiale antiderapante',
-      'Contracte sezoniere avantajoase',
       'Alei de acces, parcări și curți',
+      'Împrăștierea materialelor antiderapante',
+      'Intervenții la cerere',
+      'Contract pe tot sezonul',
     ],
+    when: [
+      'Trebuie să scoți mașina și nu se mai vede aleea.',
+      'Administrezi un bloc și vrei scările libere dimineața.',
+      'Ai un magazin și clienții calcă prin nămeți.',
+      'Vrei să rezolvi grija asta din timp, pentru toată iarna.',
+    ],
+    brief: ['Adresa și ce trebuie curățat: alee, parcare sau curte', 'Cam cât de mare e suprafața', 'Dacă vrei o singură intervenție sau contract pe sezon'],
     phone: PHONES.cleaning,
   },
 ];
+
+export const getService = (id?: string | null) => SERVICES.find((s) => s.id === id);
+
+export const wixImage = (id: string, w: number, h: number) =>
+  `https://static.wixstatic.com/media/${id}/v1/fill/w_${w},h_${h},al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/${id}`;
+
+const LOGO_ID = '88f881_e525b24b55c244fca008b06298767cb3~mv2.png';
+
+/** Logo-ul firmei din Wix Media, decupat pătrat în jurul cercului. */
+export const logoImage = (size: number) =>
+  `https://static.wixstatic.com/media/${LOGO_ID}/v1/crop/x_39,y_0,w_622,h_622/fill/w_${size},h_${size},al_c,q_90,enc_auto/${LOGO_ID}`;
