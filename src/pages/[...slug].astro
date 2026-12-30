@@ -34,6 +34,8 @@ const seoTagsServiceConfig = { tags: buildSeoTags(path, origin, tags as any) as 
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    {/* Confirmarea din Google Search Console; fără ea se pierde accesul. */}
+    <meta name="google-site-verification" content="t3qZ_GCQrmUcDilQ8J2gWKxuCNTreJVDxiOVW_7VeiQ" />
     <meta name="theme-color" content="#12372A" />
     <link rel="icon" type="image/png" href={logoImage(192)} />
     <link rel="apple-touch-icon" href={logoImage(180)} />

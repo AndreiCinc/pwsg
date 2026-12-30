@@ -42,7 +42,7 @@ export default function Home() {
         <section className="bg-background">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-6 lg:pt-8 pb-8">
             <h1 className="t-hero text-primary">
-              Casa și curtea ta, <span className="text-accent block">pe mâini bune.</span>
+              Casa, afacerea și curtea ta, <span className="text-accent block">pe mâini bune.</span>
             </h1>
             <div className="mt-8 flex flex-col lg:flex-row lg:items-end justify-between gap-8">
               <p className="t-lead text-muted-foreground max-w-2xl">
