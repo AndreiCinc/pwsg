@@ -1,14 +1,10 @@
-import { Image } from '@/components/ui/image';
 import { ChevronRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import Text from '@/components/Text';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import PhoneStrip from '@/components/PhoneStrip';
-import { wixImage } from '@/lib/services';
-
-const ABOUT_IMG = wixImage('d99169_52d1d64a2a084379a42689b9cb93866d~mv2_d_4608_3072_s_4_2.jpg', 960, 760);
-const STORY_IMG = wixImage('88f881_9e1900345be841f28538fbde439dab08~mv2.jpg', 960, 720);
+import ServiceArt from '@/components/ServiceArt';
 
 const values = [
   {
@@ -54,8 +50,8 @@ export default function Despre() {
                 Scrie-ne <ChevronRight className="w-4 h-4" />
               </Link>
             </div>
-            <div className="relative">
-              <Image src={ABOUT_IMG} alt="Tunderea gazonului cu un tractoraș" className="block rounded-2xl w-full object-cover h-64 sm:h-80 md:h-[420px]" />
+            <div className="h-64 sm:h-80 lg:h-[420px] rounded-2xl overflow-hidden">
+              <ServiceArt id="echipa" wide eager className="w-full" />
             </div>
           </div>
         </section>
@@ -78,8 +74,8 @@ export default function Despre() {
         {/* Povestea */}
         <section className="py-24 bg-white">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-16 items-center">
-            <div>
-              <Image src={STORY_IMG} loading="lazy" alt="Pavaj spălat sub presiune" className="rounded-2xl w-full object-cover h-72 md:h-[420px]" />
+            <div className="h-72 sm:h-80 lg:h-[420px] rounded-2xl overflow-hidden">
+              <ServiceArt id="indicatoare" wide className="w-full" />
             </div>
             <div>
               <h2 className="t-h2 mb-5" style={{ color: '#12372A' }}>Cum am ajuns la cinci servicii</h2>

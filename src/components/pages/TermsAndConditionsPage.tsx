@@ -1,13 +1,21 @@
 import { ChevronRight, Shield, Lock, FileText, AlertCircle, CheckCircle2, Clock, Phone } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import Text from '@/components/Text';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { motion } from 'framer-motion';
-import { useState } from 'react';
+import { COMPANY, EMAIL, PHONES } from '@/lib/contact';
+
+const companyData = [
+  ['Denumire', COMPANY.legalName],
+  ['CUI', COMPANY.cui],
+  ['Nr. Registrul Comerțului', COMPANY.regCom],
+  ['Capital social', COMPANY.shareCapital],
+  ['Sediu social', COMPANY.registeredOffice],
+  ['Contact', `${EMAIL}, ${PHONES.cleaning.display}`],
+];
 
 export default function TermsAndConditionsPage() {
-  const [expandedSection, setExpandedSection] = useState<string | null>('intro');
-
   const sections = [
     {
       id: 'intro',
@@ -176,6 +184,22 @@ Răspunsurile la întrebări vor fi furnizate în termen de 24-48 de ore.`
           </div>
         </section>
 
+        {/* Datele firmei: mereu la vedere, nu într-o secțiune care se deschide. */}
+        <section id="date-firma" className="scroll-mt-20 py-12 bg-background">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6">
+            <h2 className="t-h2 text-primary mb-3">Datele firmei</h2>
+            <p className="text-muted-foreground leading-relaxed mb-8">PWSG Group este numele sub care lucrează firma de mai jos.</p>
+            <dl className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-6">
+              {companyData.map(([label, value]) => (
+                <div key={label} className="border-t border-primary/15 pt-4">
+                  <dt className="text-sm text-muted-foreground mb-1">{label}</dt>
+                  <dd className="font-semibold text-primary leading-relaxed">{value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </section>
+
         {/* Table of Contents */}
         <section className="py-12 bg-white border-b border-primary/15">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 ">
@@ -192,11 +216,7 @@ Răspunsurile la întrebări vor fi furnizate în termen de 24-48 de ore.`
                 return (
                   <motion.button
                     key={section.id}
-                    onClick={() => {
-                      setExpandedSection(section.id);
-                      // După ce secțiunea deschisă anterior s-a închis și pagina are înălțimea finală.
-                      setTimeout(() => document.getElementById(section.id)?.scrollIntoView({ behavior: 'smooth' }), 100);
-                    }}
+                    onClick={() => document.getElementById(section.id)?.scrollIntoView({ behavior: 'smooth' })}
                     variants={itemVariants}
                     className="group flex items-center gap-3 p-4 rounded-lg hover:bg-accent/10 transition-all duration-300 border border-primary/15 hover:border-accent/30 text-left"
                   >
@@ -223,7 +243,6 @@ Răspunsurile la întrebări vor fi furnizate în termen de 24-48 de ore.`
             >
               {sections.map((section) => {
                 const Icon = section.icon;
-                const isExpanded = expandedSection === section.id;
                 return (
                   <motion.div
                     key={section.id}
@@ -231,37 +250,18 @@ Răspunsurile la întrebări vor fi furnizate în termen de 24-48 de ore.`
                     variants={itemVariants}
                     className="scroll-mt-24"
                   >
-                    <button
-                      onClick={() =>
-                        setExpandedSection(
-                          expandedSection === section.id ? null : section.id
-                        )
-                      }
-                      className="w-full group flex items-center justify-between gap-4 p-6 rounded-xl border border-primary/15 hover:border-accent/50 bg-white hover:bg-accent/5 transition-all duration-300 text-left"
-                    >
-                      <div className="flex items-center gap-4">
-                        <div className="p-3 rounded-lg bg-accent/10 group-hover:bg-accent/20 transition-all duration-300 flex-shrink-0">
-                          <Icon className="w-5 h-5 text-accent" />
-                        </div>
-                        <h3 className="t-h3 text-primary group-hover:text-accent transition-colors">
-                          {section.title}
-                        </h3>
+                    {/* Totul e deschis: termenii trebuie să poată fi citiți dintr-o privire. */}
+                    <div className="flex items-start gap-4 border-t border-primary/15 pt-8">
+                      <div className="hidden sm:block p-3 rounded-lg bg-accent/10 flex-shrink-0">
+                        <Icon className="w-5 h-5 text-accent" />
                       </div>
-                      <div
-                        className={`flex-shrink-0 w-6 h-6 rounded-full bg-accent/10 flex items-center justify-center group-hover:bg-accent/20 transition-all duration-300 ${
-                          isExpanded ? 'rotate-180' : ''
-                        }`}
-                      >
-                        <ChevronRight className="w-5 h-5 text-accent" />
-                      </div>
-                    </button>
-
-                    {/* Rămâne în pagină și când e închis, ca textul să poată fi găsit de motoarele de căutare. */}
-                    <div hidden={!isExpanded} className="mt-3 p-6 bg-secondary/50 rounded-xl border border-primary/15">
+                      <div className="sm:pt-2">
+                        <h3 className="t-h3 text-primary mb-3">{section.title}</h3>
                         <p className="font-paragraph text-foreground/80 leading-relaxed whitespace-pre-line max-w-3xl">
-                          {section.content}
+                          <Text>{section.content}</Text>
                         </p>
                       </div>
+                    </div>
                   </motion.div>
                 );
               })}

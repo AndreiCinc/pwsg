@@ -7,9 +7,10 @@ export interface Service {
   title: string;
   /** Nume scurt pentru panouri și meniuri. */
   name: string;
-  /** ID-ul imaginii din Wix Media. Fără el se afișează ilustrația. */
+  /** Poză din Wix Media, folosită la distribuirea paginii pe rețele. */
   imageId?: string;
-  imageAlt: string;
+  /** Câteva cuvinte pentru cardul de pe telefon. */
+  tag: string;
   short: string;
   desc: string;
   features: string[];
@@ -28,7 +29,7 @@ export const SERVICES: Service[] = [
     title: 'Curățenie și întreținere',
     name: 'Curățenie',
     imageId: '5d213c151f9a41259084a8a85041a42b.jpg',
-    imageAlt: 'Găleată cu produse și ustensile de curățenie',
+    tag: 'Acasă, la birou sau după renovare.',
     short: 'Facem curat acasă, la birou sau în magazin, o dată sau cu program fix.',
     desc: 'Facem curățenie în locuințe, birouri, spații comerciale și cazări din Cluj-Napoca. Ne poți chema pentru o curățenie generală, după renovare sau regulat, cu program stabilit.',
     features: [
@@ -54,7 +55,7 @@ export const SERVICES: Service[] = [
     title: 'Administrare în regim hotelier',
     name: 'Administrare',
     imageId: '88f881_266d2806ab7544748020b1b4f988a226~mv2.png',
-    imageAlt: 'Apartament luminos pregătit pentru oaspeți',
+    tag: 'Rezervări, oaspeți, chei și curățenie.',
     short: 'Ținem calendarul, vorbim cu oaspeții și pregătim locuința pentru următoarea cazare.',
     desc: 'Închiriezi în regim hotelier și nu mai ai timp de mesaje, chei și curățenie? Le preluăm noi, iar tu vezi în rapoarte cum merge.',
     features: [
@@ -74,7 +75,7 @@ export const SERVICES: Service[] = [
     path: '/servicii/spalatorie',
     title: 'Servicii de spălătorie',
     name: 'Spălătorie',
-    imageAlt: 'Ilustrație cu lenjerii și prosoape puse la uscat',
+    tag: 'Lenjerii, prosoape și perdele.',
     short: 'Spălăm și călcăm lenjerii, prosoape, perdele și alte textile.',
     desc: 'Lenjerii, prosoape sau perdele: le spălăm, le uscăm și le călcăm, ca să le primești gata de folosit. Lucrăm și cu persoane fizice, și cu firme din Cluj-Napoca.',
     features: [
@@ -99,7 +100,7 @@ export const SERVICES: Service[] = [
     title: 'Amenajări spații verzi',
     name: 'Spații verzi',
     imageId: 'd99169_7388fedba3ab44e4ad8ffe1d05a1117b~mv2_d_4608_3072_s_4_2.jpg',
-    imageAlt: 'Tunderea ierbii cu foarfeca de grădină',
+    tag: 'Gazon, gard viu, plantări și irigații.',
     short: 'Tundem gazonul, modelăm gardul viu, plantăm și montăm irigații.',
     desc: 'De la un gazon scăpat de sub control la o curte refăcută de la zero. Tundem, plantăm, montăm irigații și ne putem ocupa de întreținere tot sezonul, în Cluj-Napoca.',
     features: [
@@ -125,7 +126,7 @@ export const SERVICES: Service[] = [
     title: 'Deszăpezire',
     name: 'Deszăpezire',
     imageId: '656345a4b3cc41e98c007cebf2a8a0e4.jpg',
-    imageAlt: 'Zăpadă curățată cu lopata',
+    tag: 'Alei, parcări și curți, la cerere sau pe sezon.',
     short: 'Curățăm zăpada de pe alei, din parcări și din curți, la cerere sau cu contract pe sezon.',
     desc: 'Când ninge, ai altele pe cap decât lopata. Curățăm accesul la case, blocuri, magazine și hale din Cluj-Napoca și împrăștiem material antiderapant.',
     features: [

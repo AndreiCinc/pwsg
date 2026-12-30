@@ -2,7 +2,7 @@ import Footer from '@/components/Footer';
 import Text from '@/components/Text';
 import Header from '@/components/Header';
 import PhoneStrip from '@/components/PhoneStrip';
-import ServiceImage from '@/components/ServiceImage';
+import ServiceArt from '@/components/ServiceArt';
 import { quoteLink } from '@/lib/contact';
 import { SERVICES } from '@/lib/services';
 import { ArrowUpRight, Star } from 'lucide-react';
@@ -42,15 +42,22 @@ export default function Home() {
           </div>
 
           <nav aria-label="Servicii" className="max-w-[100rem] mx-auto px-4 sm:px-6 pb-16 lg:pb-24">
-            <ul className="flex flex-col md:flex-row gap-2 md:gap-3 md:h-[460px]">
+            {/* Telefon: text în stânga, scena în dreapta. Tabletă: 3 + 2. Desktop: cinci coloane egale. */}
+            <ul className="grid grid-cols-1 md:grid-cols-6 lg:grid-cols-5 gap-3">
               {SERVICES.map((service, i) => (
-                <li key={service.id} className="panel h-28 md:h-full md:w-0 md:min-w-0 grow md:transition-[flex-grow] md:duration-300 md:hover:grow-[1.45] md:focus-within:grow-[1.45]" style={{ animationDelay: `${i * 70}ms` }}>
-                  <Link to={service.path} className="group relative block h-full overflow-hidden rounded-2xl bg-[#B9CDBB]">
-                    <ServiceImage service={service} width={640} height={720} eager className="absolute inset-0" />
-                    <span className="absolute inset-0 bg-gradient-to-t md:bg-gradient-to-b from-primary/90 via-primary/20 to-transparent" />
-                    <span className="absolute inset-x-0 bottom-0 md:bottom-auto md:top-0 p-4 md:p-5 flex items-end justify-between gap-2 text-white">
-                      <span className="text-xl font-bold tracking-tight whitespace-nowrap md:text-base lg:text-xl xl:text-2xl">{service.name}</span>
-                      <ArrowUpRight className="w-5 h-5 flex-shrink-0 mb-1 md:hidden lg:block transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                <li
+                  key={service.id}
+                  className={`panel h-44 md:h-[384px] lg:h-[440px] ${i < 3 ? 'md:col-span-2' : 'md:col-span-3'} lg:col-span-1`}
+                  style={{ animationDelay: `${i * 70}ms` }}
+                >
+                  <Link to={service.path} className="group relative block h-full overflow-hidden rounded-2xl bg-[#B9CDBB] text-primary">
+                    <ServiceArt id={service.id} eager className="absolute top-0 left-0 w-[155%] md:w-full" />
+                    <span className="absolute top-0 left-0 w-[52%] md:w-full p-4 md:p-5 flex items-start justify-between gap-2">
+                      <span>
+                        <span className="block text-xl font-bold tracking-tight md:whitespace-nowrap lg:text-lg xl:text-2xl">{service.name}</span>
+                        <span className="md:hidden block mt-1.5 text-sm leading-snug">{service.tag}</span>
+                      </span>
+                      <ArrowUpRight className="hidden md:block w-5 h-5 flex-shrink-0 mt-1 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                     </span>
                   </Link>
                 </li>
@@ -76,7 +83,7 @@ export default function Home() {
 
         <section className="bg-white py-20 lg:py-28">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-2 gap-12">
-            <h2 className="t-h2 text-primary">Tu ai casa. Noi avem grijă de ea.</h2>
+            <h2 className="t-h2 text-primary">Tu ai casa. <span className="block">Noi avem grijă de ea.</span></h2>
             <dl className="divide-y divide-primary/15">
               {promises.map(({ title, desc }) => (
                 <div key={title} className="py-6 first:pt-0">

@@ -1,7 +1,8 @@
 import { Link } from 'react-router-dom';
 import { Mail, MapPin, Phone } from 'lucide-react';
 import Logo from '@/components/Logo';
-import { ADDRESS, EMAIL, PHONE_LIST } from '@/lib/contact';
+import { Image } from '@/components/ui/image';
+import { ADDRESS, ANPC_URL, EMAIL, PHONE_LIST, SAL_PICTOGRAM, SAL_URL } from '@/lib/contact';
 import { SERVICES } from '@/lib/services';
 
 const quickLinks = [
@@ -12,6 +13,7 @@ const quickLinks = [
 ];
 
 const linkClass = 'inline-block py-1.5 text-white/70 hover:text-lime transition-colors duration-300';
+
 
 export default function Footer() {
   return (
@@ -67,7 +69,18 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="border-t border-white/10 mt-12 pt-8 flex flex-col md:flex-row md:items-center justify-between gap-4 text-sm text-white/60">
+        <div className="border-t border-white/10 mt-12 pt-8 flex flex-col md:flex-row md:items-center justify-between gap-6 text-sm">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
+            <a href={SAL_URL} target="_blank" rel="noopener noreferrer" className="block">
+              <Image src={SAL_PICTOGRAM} alt="ANPC: soluționarea alternativă a litigiilor (SAL)" width={250} height={50} loading="lazy" className="w-[250px] h-[50px] object-contain object-left" />
+            </a>
+            <a href={ANPC_URL} target="_blank" rel="noopener noreferrer" className="inline-block py-1.5 text-white underline underline-offset-4 hover:text-lime transition-colors duration-300">
+              ANPC, protecția consumatorilor
+            </a>
+          </div>
+        </div>
+
+        <div className="border-t border-white/10 mt-8 pt-8 flex flex-col md:flex-row md:items-center justify-between gap-4 text-sm text-white/60">
           <p>© {new Date().getFullYear()} PWSG Group. Toate drepturile rezervate.</p>
           <div className="flex flex-wrap gap-x-6 gap-y-2">
             <Link to="/politica-confidentialitate" className="inline-block py-1.5 hover:text-lime transition-colors duration-300">Politica de confidențialitate</Link>

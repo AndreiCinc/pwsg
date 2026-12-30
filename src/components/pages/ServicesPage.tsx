@@ -4,7 +4,7 @@ import Text from '@/components/Text';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import PhoneStrip from '@/components/PhoneStrip';
-import ServiceImage from '@/components/ServiceImage';
+import ServiceArt from '@/components/ServiceArt';
 import { SERVICES } from '@/lib/services';
 
 export default function ServicesPage() {
@@ -26,7 +26,7 @@ export default function ServicesPage() {
             {SERVICES.map((service, i) => (
               <li key={service.id} id={service.id} className="scroll-mt-20 py-10 lg:py-14 grid grid-cols-1 md:grid-cols-[5fr_7fr] gap-8 lg:gap-14 items-center">
                 <Link to={service.path} aria-label={service.title} className="block h-60 md:h-80 rounded-2xl overflow-hidden">
-                  <ServiceImage service={service} width={720} height={560} eager={i === 0} className="hover:scale-[1.03] transition-transform duration-500" />
+                  <ServiceArt id={service.id} wide eager={i === 0} className="w-full" />
                 </Link>
                 <div>
                   <h2 className="t-h2-sm text-primary">

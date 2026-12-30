@@ -15,3 +15,28 @@ export const WHATSAPP_URL = `https://wa.me/40747075974?text=${encodeURIComponent
 
 /** Link către formular, cu serviciul deja ales. */
 export const quoteLink = (serviceId?: string) => `/contact${serviceId ? `?serviciu=${serviceId}` : ''}#formular`;
+
+/**
+ * Datele de identificare ale firmei, obligatorii pe site:
+ * Legea 31/1990 art. 74 alin. (1), (3), (5) și Legea 365/2002 art. 5.
+ * Apar în pagina „Termeni și condiții”. Luate din totalfirme.ro (decembrie 2026):
+ * de comparat cu certificatul de înregistrare.
+ */
+export const COMPANY = {
+  /** Denumirea exactă, cu forma juridică, ex. „… SRL”. */
+  legalName: 'SHINE BRIGHT BEST S.R.L.',
+  /** Codul unic de înregistrare, cu RO în față doar dacă firma e plătitoare de TVA. */
+  cui: '46048848',
+  /** Numărul de la Registrul Comerțului, ex. „J12/…”. */
+  regCom: 'J2022002318127',
+  /** Sediul social din acte; poate fi diferit de adresa de contact. */
+  registeredOffice: 'Str. Principală nr. 165, sat Berchieșu, com. Frata, jud. Cluj',
+  /** Capitalul social, ex. „200 lei” (obligatoriu pentru SRL). */
+  shareCapital: '200 lei',
+};
+
+// Ordinul ANPC 72/2010, modificat prin Ordinul 505/2026: link vizibil pe prima pagină.
+export const ANPC_URL = 'https://www.anpc.ro/';
+// Ordinul ANPC 449/2022, modificat prin Ordinul 270/2026: pictograma de 250x50 px cu link la platforma SAL.
+export const SAL_URL = 'https://reclamatiisal.anpc.ro/';
+export const SAL_PICTOGRAM = 'https://www.anpc.ro/download/sal/SAL-PICTOGRAMA.png';

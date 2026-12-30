@@ -3,7 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import Text from '@/components/Text';
-import ServiceImage from '@/components/ServiceImage';
+import ServiceArt from '@/components/ServiceArt';
 import NotFoundPage from '@/components/pages/NotFoundPage';
 import { quoteLink } from '@/lib/contact';
 import { getService, SERVICES } from '@/lib/services';
@@ -32,7 +32,7 @@ export default function ServiceDetailPage() {
                 </div>
               </div>
               <div className="h-64 sm:h-80 lg:h-[420px] rounded-2xl overflow-hidden">
-                <ServiceImage service={service} width={960} height={720} eager />
+                <ServiceArt id={service.id} wide eager className="w-full" />
               </div>
             </div>
           </div>
@@ -61,8 +61,8 @@ export default function ServiceDetailPage() {
           </div>
         </section>
 
-        <section className="bg-primary text-white py-16 lg:py-24">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16">
+        <section className="bg-primary text-white py-16 lg:py-20">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[5fr_6fr_4fr] gap-10 lg:gap-14 items-center">
             <div>
               <h2 className="t-h2">Ce ne ajută să știm</h2>
               <p className="t-lead text-white/75 mt-5 mb-8 max-w-md">Cu detaliile astea îți putem face o ofertă fără zece telefoane.</p>
@@ -76,6 +76,9 @@ export default function ServiceDetailPage() {
                 </li>
               ))}
             </ol>
+            <div className="h-64 md:h-72 lg:h-80 md:col-span-2 lg:col-span-1 rounded-2xl overflow-hidden">
+              <ServiceArt id="telefon" wide className="w-full" />
+            </div>
           </div>
         </section>
 

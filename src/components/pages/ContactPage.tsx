@@ -162,6 +162,13 @@ export default function Contact() {
                       : <><Send className="w-4 h-4" /> Trimite mesajul</>
                     }
                   </button>
+                  {/* Filă nouă, ca să nu se piardă ce e deja scris în formular. */}
+                  <p className="text-sm text-muted-foreground leading-relaxed">
+                    Înainte să trimiți, citește{' '}
+                    <a href="/termeni-si-conditii" target="_blank" rel="noopener" className="text-primary underline underline-offset-4 hover:text-accent">termenii și condițiile</a>
+                    {' '}și{' '}
+                    <a href="/politica-confidentialitate" target="_blank" rel="noopener" className="text-primary underline underline-offset-4 hover:text-accent">politica de confidențialitate</a>.
+                  </p>
                 </form>
               )}
             </div>

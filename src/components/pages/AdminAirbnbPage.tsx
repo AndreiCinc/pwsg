@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import Text from '@/components/Text';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
-import ServiceImage from '@/components/ServiceImage';
+import ServiceArt from '@/components/ServiceArt';
 import { quoteLink } from '@/lib/contact';
 import { getService, SERVICES } from '@/lib/services';
 
@@ -60,7 +60,7 @@ export default function AdminAirbnbPage() {
                 </div>
               </div>
               <div className="h-64 sm:h-80 lg:h-[420px] rounded-2xl overflow-hidden">
-                <ServiceImage service={service} width={960} height={720} eager />
+                <ServiceArt id={service.id} wide eager className="w-full" />
               </div>
             </div>
           </div>
@@ -100,7 +100,12 @@ export default function AdminAirbnbPage() {
 
         <section className="bg-white py-16 lg:py-24">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-[2fr_3fr] gap-10 lg:gap-16">
-            <h2 className="t-h2 text-primary">Ce ne întreabă proprietarii</h2>
+            <div>
+              <h2 className="t-h2 text-primary">Ce ne întreabă proprietarii</h2>
+              <div className="hidden lg:block h-80 mt-8 rounded-2xl overflow-hidden">
+                <ServiceArt id="telefon" wide className="w-full" />
+              </div>
+            </div>
             <dl className="divide-y divide-primary/15">
               {faqs.map(({ q, a }) => (
                 <div key={q} className="py-6 first:pt-0">
