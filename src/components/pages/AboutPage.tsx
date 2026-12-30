@@ -5,7 +5,7 @@ import ServiceArt from '@/components/ServiceArt';
 import Text from '@/components/Text';
 import { ChevronRight } from 'lucide-react';
 import { Link } from 'react-router';
-//publica
+
 const values = [
   {
     title: 'Ce vrem',
