@@ -44,10 +44,10 @@ export default function RequestBuilder() {
   const onlyLaundry = chosen.length === 1 && chosen[0].id === 'spalatorie';
 
   return (
-    <section className="bg-[#E3ECDD] py-20 lg:py-28">
+    <section className="bg-[#E3ECDD] py-11 lg:py-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <h2 className="t-h2 text-primary">Spune-ne din câteva atingeri.</h2>
-        <p className="t-lead text-muted-foreground mt-4 mb-10">Alege cuvintele potrivite și mesajul se scrie singur.</p>
+        <p className="t-lead text-muted-foreground mt-3 mb-6 lg:mt-4 lg:mb-10">Alege cuvintele potrivite și mesajul se scrie singur.</p>
         <div className="request text-primary">
           <span>Am</span>
           {PLACES.map((label, i) => <Choice key={label} on={place === i} onClick={() => setPlace(i)}>{label}</Choice>)}
@@ -55,7 +55,7 @@ export default function RequestBuilder() {
           <span>și am nevoie de</span>
           {NEEDS.map(({ id, label }) => <Choice key={id} on={needs.includes(id)} onClick={() => toggle(id)}>{label}</Choice>)}
         </div>
-        <div className="mt-12 flex flex-col lg:flex-row lg:items-center justify-between gap-6 border-t border-primary/20 pt-8">
+        <div className="mt-7 lg:mt-12 flex flex-col lg:flex-row lg:items-center justify-between gap-6 border-t border-primary/20 pt-6 lg:pt-8">
           <p aria-live="polite" className="text-lg text-primary max-w-2xl"><Text>{`„${message}”`}</Text></p>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-3 flex-shrink-0">
             <a href={whatsappLink(message, onlyLaundry ? '40756060613' : undefined)} target="_blank" rel="noopener noreferrer" className="btn-primary">

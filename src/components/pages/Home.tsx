@@ -4,11 +4,12 @@ import Header from '@/components/Header';
 import AreaMap from '@/components/AreaMap';
 import FaqList from '@/components/FaqList';
 import PhoneStrip from '@/components/PhoneStrip';
+import Reviews from '@/components/Reviews';
 import RequestBuilder from '@/components/RequestBuilder';
 import ServiceArt from '@/components/ServiceArt';
 import { AREA_TEXT, quoteLink } from '@/lib/contact';
 import { SERVICES } from '@/lib/services';
-import { ArrowUpRight, Star } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { Link } from 'react-router';
 
 const steps = [
@@ -31,8 +32,14 @@ const faqs = [
   { q: 'Cât costă?', a: 'Prețul depinde de serviciu, de suprafață și de cât e de lucru. Îți spunem ce include oferta și cât costă înainte să ne apucăm.' },
 ];
 
-// Se completează doar cu recenzii reale, cu sursa lor; cât timp lista e goală, secțiunea nu apare.
-const testimonials: { text: string; name: string; source: string; rating: number }[] = [];
+// Cerul fiecărei scene: pe telefon titlul stă deasupra desenului, pe aceeași culoare.
+const SKY: Record<string, string> = {
+  'curatenie': '#B9CDBB',
+  'administrare': '#C9D3C4',
+  'spalatorie': '#B9CDBB',
+  'spatii-verzi': '#C9DBD0',
+  'deszapezire': '#A9C0C9',
+};
 
 export default function Home() {
   return (
@@ -52,21 +59,20 @@ export default function Home() {
             </div>
           </div>
 
-          <nav aria-label="Servicii" className="max-w-[100rem] mx-auto px-4 sm:px-6 pb-16 lg:pb-24">
-            {/* Telefon: text în stânga, scena în dreapta. Tabletă: 3 + 2. Desktop: cinci coloane egale. */}
-            <ul className="grid grid-cols-1 md:grid-cols-6 lg:grid-cols-5 gap-3">
+          <nav aria-label="Servicii" className="max-w-[100rem] mx-auto px-4 sm:px-6 pb-10 lg:pb-24">
+            {/* Telefon: două coloane, ultimul pe tot rândul. Tabletă: 3 + 2. Desktop: cinci coloane egale. */}
+            <ul className="grid grid-cols-2 md:grid-cols-6 lg:grid-cols-5 gap-3">
               {SERVICES.map((service, i) => (
                 <li
                   key={service.id}
-                  className={`panel h-44 md:h-[384px] lg:h-[440px] ${i < 3 ? 'md:col-span-2' : 'md:col-span-3'} lg:col-span-1`}
+                  className={`panel h-[190px] md:h-[384px] lg:h-[440px] ${i === SERVICES.length - 1 ? 'col-span-2' : ''} ${i < 3 ? 'md:col-span-2' : 'md:col-span-3'} lg:col-span-1`}
                   style={{ animationDelay: `${i * 70}ms` }}
                 >
-                  <Link to={service.path} className="group relative block h-full overflow-hidden rounded-2xl bg-[#B9CDBB] text-primary">
-                    <ServiceArt id={service.id} eager className="absolute top-0 left-0 w-[155%] md:w-full" />
-                    <span className="absolute top-0 left-0 w-[52%] md:w-full p-4 md:p-5 flex items-start justify-between gap-2">
+                  <Link to={service.path} className="group relative block h-full overflow-hidden rounded-2xl text-primary" style={{ backgroundColor: SKY[service.id] }}>
+                    <ServiceArt id={service.id} eager className="absolute bottom-0 left-0 w-full max-md:!h-[calc(100%-40px)]" />
+                    <span className="absolute top-0 left-0 w-full p-3.5 md:p-5 flex items-start justify-between gap-2">
                       <span>
-                        <span className="block text-xl font-bold tracking-tight md:whitespace-nowrap lg:text-lg xl:text-2xl">{service.name}</span>
-                        <span className="md:hidden block mt-1.5 text-sm leading-snug">{service.tag}</span>
+                        <span className="block text-base md:text-xl font-bold tracking-tight whitespace-nowrap lg:text-lg xl:text-2xl">{service.name}</span>
                       </span>
                       <ArrowUpRight className="hidden md:block w-5 h-5 flex-shrink-0 mt-1 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                     </span>
@@ -79,64 +85,45 @@ export default function Home() {
 
         <RequestBuilder />
 
-        <section className="bg-primary text-white py-20 lg:py-28">
+        <section className="bg-primary text-white py-11 lg:py-20">
           <div className="max-w-7xl mx-auto px-4 sm:px-6">
             <h2 className="t-h2 max-w-3xl">Trei pași și scapi de o grijă.</h2>
-            <ol className="grid grid-cols-1 md:grid-cols-3 gap-10 mt-12">
+            <ol className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-10 mt-8 lg:mt-12">
               {steps.map(({ title, desc }, i) => (
-                <li key={title} className="border-t border-white/25 pt-6">
-                  <span className="t-h2 text-lime">{i + 1}</span>
-                  <h3 className="t-h3 mt-4 mb-2">{title}</h3>
-                  <p className="text-white/75 leading-relaxed"><Text>{desc}</Text></p>
+                <li key={title} className="border-t border-white/25 pt-5 md:pt-6 flex md:block gap-5">
+                  <span className="t-h2 text-lime w-6 md:w-auto flex-shrink-0">{i + 1}</span>
+                  <div>
+                    <h3 className="t-h3 mt-1 md:mt-4 mb-2">{title}</h3>
+                    <p className="text-white/75 leading-relaxed"><Text>{desc}</Text></p>
+                  </div>
                 </li>
               ))}
             </ol>
           </div>
         </section>
 
-        <section className="bg-white py-20 lg:py-28">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-2 gap-12">
+        <section className="bg-white py-11 lg:py-20">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-12">
             <h2 className="t-h2 text-primary">Tu ai casa. <span className="block">Noi avem grijă de ea.</span></h2>
-            <dl className="divide-y divide-primary/15">
-              {promises.map(({ title, desc }) => (
-                <div key={title} className="py-6 first:pt-0">
-                  <dt className="t-h3 text-primary mb-2">{title}</dt>
-                  <dd className="text-muted-foreground leading-relaxed"><Text>{desc}</Text></dd>
-                </div>
-              ))}
-            </dl>
+            <FaqList items={promises.map(({ title, desc }) => ({ q: title, a: desc }))} />
           </div>
         </section>
 
+        <Reviews />
+
         <AreaMap />
 
-        <section className="bg-white py-20 lg:py-28">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-2 gap-12">
+        <section className="bg-white py-11 lg:py-20">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-12">
             <h2 className="t-h2 text-primary">Întrebări frecvente</h2>
             <FaqList items={faqs} />
           </div>
         </section>
 
-        {testimonials.length > 0 && (
-          <section className="bg-white pb-20 lg:pb-28">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6">
-              <h2 className="t-h2 text-primary mb-12">Ce spun clienții</h2>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                {testimonials.map(({ text, name, source, rating }) => (
-                  <figure key={name} className="bg-background rounded-2xl p-7">
-                    <div className="flex gap-1 mb-5" role="img" aria-label={`${rating} din 5 stele`}>
-                      {Array.from({ length: rating }).map((_, i) => <Star key={i} className="w-5 h-5 fill-accent text-accent" />)}
-                    </div>
-                    <blockquote className="text-primary leading-relaxed mb-6">„{text}”</blockquote>
-                    <figcaption className="text-sm text-muted-foreground"><strong className="text-primary">{name}</strong>, {source}</figcaption>
-                  </figure>
-                ))}
-              </div>
-            </div>
-          </section>
-        )}
-
-        <PhoneStrip title="Sună direct unde trebuie." text="Fiecare număr are serviciile lui, așa că vorbești din prima cu cine se pricepe." />
+        {/* Pe telefon numerele sunt deja în footer și la butonul „Sună”. */}
+        <div className="hidden md:block">
+          <PhoneStrip title="Sună direct unde trebuie." text="Fiecare număr are serviciile lui, așa că vorbești din prima cu cine se pricepe." />
+        </div>
       </main>
       <Footer />
     </div>

@@ -7,6 +7,12 @@ export const PHONES = {
 
 export const PHONE_LIST = Object.values(PHONES);
 
+/** Conturile firmei, aceleași ca pe site-ul vechi. */
+export const SOCIAL = [
+  { id: 'facebook', name: 'Facebook', url: 'https://www.facebook.com/profile.php?id=100094042766783' },
+  { id: 'instagram', name: 'Instagram', url: 'https://www.instagram.com/pwsg_group/' },
+] as const;
+
 export const EMAIL = 'contact@pwsg-group.ro';
 export const STREET = 'Str. Bulgarilor 10';
 export const CITY = 'Cluj-Napoca';

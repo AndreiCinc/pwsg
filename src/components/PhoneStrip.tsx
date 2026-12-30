@@ -6,7 +6,7 @@ import { PHONE_LIST, quoteLink } from '@/lib/contact';
 /** Încheierea paginilor: cele trei numere, fiecare cu serviciile lui. */
 export default function PhoneStrip({ title, text }: { title: string; text: string }) {
   return (
-    <section className="py-20 lg:py-28 bg-background">
+    <section className="py-14 lg:py-20 bg-background">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
           <div>

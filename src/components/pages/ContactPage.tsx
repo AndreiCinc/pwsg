@@ -3,6 +3,7 @@ import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from 'r
 import { useLocation, useSearchParams } from 'react-router';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import SocialLinks from '@/components/SocialLinks';
 import Text from '@/components/Text';
 import { BaseCrudService } from '@/integrations';
 import { ADDRESS, EMAIL, PHONE_LIST } from '@/lib/contact';
@@ -119,7 +120,8 @@ export default function Contact() {
                   </div>
                 ))}
               </div>
-
+              <h2 className="t-h3 text-primary mt-9 mb-4">Ne găsești și pe</h2>
+              <SocialLinks />
             </div>
 
             {/* Form */}

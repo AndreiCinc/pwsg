@@ -29,11 +29,11 @@ const House = ({ x, y, roof = '#12372A' }: { x: number; y: number; roof?: string
 
 export default function AreaMap() {
   return (
-    <section className="bg-background py-20 lg:py-28">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-[2fr_3fr] gap-10 lg:gap-16 items-center">
+    <section className="bg-background py-11 lg:py-20">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-[2fr_3fr] gap-7 lg:gap-16 items-center">
         <div>
           <h2 className="t-h2 text-primary">Unde ajungem</h2>
-          <p className="t-lead text-muted-foreground mt-5"><Text>{AREA_TEXT}</Text></p>
+          <p className="t-lead text-muted-foreground mt-4 lg:mt-5"><Text>{AREA_TEXT}</Text></p>
           <p className="text-muted-foreground leading-relaxed mt-4">Când ceri oferta, spune-ne și unde e locul.</p>
         </div>
         <svg viewBox="0 0 680 400" role="img" aria-label="Hartă desenată: Cluj-Napoca, cu Florești, Baciu, Dezmir și Borhanci în jur" className="w-full h-auto rounded-2xl bg-[#C9DBD0]">

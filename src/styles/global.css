@@ -49,6 +49,9 @@
   .btn-outline { @apply border-primary text-primary hover:bg-primary hover:text-white; }
   .btn-lime { @apply bg-lime border-lime text-primary hover:bg-white hover:border-white; }
 
+  .reviews { scrollbar-width: none; }
+  .reviews::-webkit-scrollbar { display: none; }
+
   /* Fraza pe care o compune clientul pe prima pagină. */
   .request {
     @apply font-heading font-bold flex flex-wrap items-center gap-x-[.3em] gap-y-[.36em];

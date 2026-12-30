@@ -1,4 +1,4 @@
-import { CITY, COMPANY, NEARBY, EMAIL, PHONE_LIST, STREET } from '@/lib/contact';
+import { CITY, COMPANY, NEARBY, EMAIL, PHONE_LIST, SOCIAL, STREET } from '@/lib/contact';
 import { logoImage, SERVICES, wixImage } from '@/lib/services';
 
 export const SITE_NAME = 'PWSG Group';
@@ -117,6 +117,7 @@ export function buildSeoTags(path: string, origin: string, wixTags: SeoTag[]): S
       description: PAGE_META['/'].description,
       url: `${origin}/`,
       email: EMAIL,
+      sameAs: SOCIAL.map(({ url }) => url),
       telephone: PHONE_LIST[0].href.replace('tel:', ''),
       image,
       logo: logoImage(512),
