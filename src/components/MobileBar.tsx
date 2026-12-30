@@ -1,6 +1,6 @@
 import { Link, useLocation } from 'react-router';
 import { MessageCircle, Phone } from 'lucide-react';
-import { WHATSAPP_URL } from '@/lib/contact';
+import { WHATSAPP_URL, whatsappLink } from '@/lib/contact';
 import { SERVICES } from '@/lib/services';
 
 /** Bară fixă pe telefon: pe pagina unui serviciu sună direct la numărul lui. */
@@ -17,7 +17,7 @@ export default function MobileBar() {
       ) : (
         <Link to="/contact#telefoane" className={callClass}><Phone className="w-4 h-4" /> Sună</Link>
       )}
-      <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="flex-1 inline-flex items-center justify-center gap-2 rounded-full border-2 border-primary text-primary font-semibold py-3">
+      <a href={service?.id === 'spalatorie' ? whatsappLink('Bună! Aș vrea o ofertă pentru spălătorie: ', '40756060613') : WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="flex-1 inline-flex items-center justify-center gap-2 rounded-full border-2 border-primary text-primary font-semibold py-3">
         <MessageCircle className="w-4 h-4" /> WhatsApp
       </a>
     </div>

@@ -3,7 +3,7 @@ import { MemberProvider } from '@/integrations';
 import { createBrowserRouter, createMemoryRouter, Navigate, Outlet, RouterProvider, useLocation } from 'react-router';
 import { ScrollToTop } from '@/lib/scroll-to-top';
 import { NOT_FOUND_META, normalizePath, PAGE_META } from '@/lib/seo';
-import ErrorPage from '@/integrations/errorHandlers/ErrorPage';
+import ErrorPage from '@/components/pages/ErrorPage';
 import MobileBar from '@/components/MobileBar';
 import HomePage from '@/components/pages/Home';
 import ServicesPage from '@/components/pages/ServicesPage';
@@ -12,6 +12,7 @@ import AboutPage from '@/components/pages/AboutPage';
 import ContactPage from '@/components/pages/ContactPage';
 import AdminAirbnbPage from '@/components/pages/AdminAirbnbPage';
 import TermsAndConditionsPage from '@/components/pages/TermsAndConditionsPage';
+import CookiesPage from '@/components/pages/CookiesPage';
 import PrivacyPolicyPage from '@/components/pages/PrivacyPolicyPage';
 import NotFoundPage from '@/components/pages/NotFoundPage';
 
@@ -48,6 +49,7 @@ const routes = [
       { path: "regim-hotelier", element: <Navigate to="/admin-airbnb" replace />, routeMetadata: { pageIdentifier: 'hotel-regim' } },
       { path: "termeni-si-conditii", element: <TermsAndConditionsPage />, routeMetadata: { pageIdentifier: 'terms-conditions' } },
       { path: "politica-confidentialitate", element: <PrivacyPolicyPage />, routeMetadata: { pageIdentifier: 'privacy-policy' } },
+      { path: "politica-cookies", element: <CookiesPage />, routeMetadata: { pageIdentifier: 'cookies' } },
       { path: "*", element: <NotFoundPage /> },
     ],
   },

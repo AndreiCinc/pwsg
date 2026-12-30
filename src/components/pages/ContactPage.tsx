@@ -17,6 +17,13 @@ export default function Contact() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
+  // Până pornește codul paginii, butonul e oprit: altfel cererea s-ar pierde.
+  const [ready, setReady] = useState(false);
+  useEffect(() => setReady(true), []);
+  const trap = useRef<HTMLInputElement>(null);
+  const thanks = useRef<HTMLHeadingElement>(null);
+  useEffect(() => { if (submitted) thanks.current?.focus(); }, [submitted]);
+
   const location = useLocation();
   const firstFieldRef = useRef<HTMLInputElement>(null);
 
@@ -29,8 +36,26 @@ export default function Contact() {
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    if (!form.email.trim() && !form.phone.trim()) {
+    // Câmp ascuns pe care oamenii nu îl văd; dacă e completat, a scris un robot.
+    if (trap.current?.value) {
+      setSubmitted(true);
+      return;
+    }
+    const firstName = form.firstName.trim();
+    const lastName = form.lastName.trim();
+    const email = form.email.trim();
+    const phone = form.phone.trim();
+    const digits = phone.replace(/\D/g, '').length;
+    if (!firstName || !lastName) {
+      setError('Scrie-ne numele și prenumele.');
+      return;
+    }
+    if (!email && !phone) {
       setError('Lasă-ne un telefon sau un email, ca să te putem contacta.');
+      return;
+    }
+    if (phone && (digits < 9 || digits > 15 || /[^\d\s+().\/-]/.test(phone))) {
+      setError('Numărul de telefon nu pare complet. Mai verifică-l o dată.');
       return;
     }
     setLoading(true);
@@ -39,9 +64,9 @@ export default function Contact() {
     try {
       await BaseCrudService.create('consultationrequests', {
         _id: crypto.randomUUID(),
-        fullName: `${form.firstName} ${form.lastName}`,
-        email: form.email,
-        phoneNumber: form.phone,
+        fullName: `${firstName} ${lastName}`,
+        email,
+        phoneNumber: phone,
         propertyType: form.service,
         notes: form.message,
       });
@@ -104,43 +129,47 @@ export default function Contact() {
                   <div className="w-20 h-20 rounded-full flex items-center justify-center mb-6" style={{ backgroundColor: '#E3ECDD' }}>
                     <CheckCircle className="w-10 h-10" style={{ color: '#1E7A46' }} />
                   </div>
-                  <h3 className="t-h3 text-primary mb-3">Am primit mesajul tău</h3>
+                  <h3 ref={thanks} tabIndex={-1} role="status" className="t-h3 text-primary mb-3 outline-none">Am primit mesajul tău</h3>
                   <p className="text-muted-foreground max-w-sm">Mulțumim! Te contactăm cât de repede putem.</p>
                 </div>
               ) : (
-                <form onSubmit={handleSubmit} className="space-y-5">
+                <form method="post" onSubmit={handleSubmit} className="space-y-5">
+                  <div aria-hidden="true" className="absolute -left-[9999px] w-px h-px overflow-hidden">
+                    <label htmlFor="f-website">Nu completa acest câmp</label>
+                    <input ref={trap} id="f-website" name="website" tabIndex={-1} autoComplete="off" />
+                  </div>
                   <h2 className="t-h3 text-primary mb-6">Trimite-ne un mesaj</h2>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                     <div>
-                      <label className="block text-sm font-medium mb-1.5" style={{ color: '#12372A' }}>Prenume <span className="text-red-500">*</span></label>
-                      <input ref={firstFieldRef} name="firstName" autoComplete="given-name" value={form.firstName} onChange={handleChange} required
+                      <label htmlFor="f-firstName" className="block text-sm font-medium mb-1.5" style={{ color: '#12372A' }}>Prenume <span className="text-red-500">*</span></label>
+                      <input ref={firstFieldRef} id="f-firstName" name="firstName" maxLength={80} autoComplete="given-name" value={form.firstName} onChange={handleChange} required
                         className="w-full px-4 py-3 rounded-lg border border-primary/20 bg-white text-base focus:outline-none focus:ring-2 focus:ring-[#1E7A46] focus:border-transparent"
                         placeholder="Ion" />
                     </div>
                     <div>
-                      <label className="block text-sm font-medium mb-1.5" style={{ color: '#12372A' }}>Nume <span className="text-red-500">*</span></label>
-                      <input name="lastName" autoComplete="family-name" value={form.lastName} onChange={handleChange} required
+                      <label htmlFor="f-lastName" className="block text-sm font-medium mb-1.5" style={{ color: '#12372A' }}>Nume <span className="text-red-500">*</span></label>
+                      <input id="f-lastName" name="lastName" maxLength={80} autoComplete="family-name" value={form.lastName} onChange={handleChange} required
                         className="w-full px-4 py-3 rounded-lg border border-primary/20 bg-white text-base focus:outline-none focus:ring-2 focus:ring-[#1E7A46] focus:border-transparent"
                         placeholder="Popescu" />
                     </div>
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                     <div>
-                      <label className="block text-sm font-medium mb-1.5" style={{ color: '#12372A' }}>Email</label>
-                      <input type="email" name="email" autoComplete="email" value={form.email} onChange={handleChange}
+                      <label htmlFor="f-email" className="block text-sm font-medium mb-1.5" style={{ color: '#12372A' }}>Email</label>
+                      <input type="email" id="f-email" name="email" maxLength={200} autoComplete="email" value={form.email} onChange={handleChange}
                         className="w-full px-4 py-3 rounded-lg border border-primary/20 bg-white text-base focus:outline-none focus:ring-2 focus:ring-[#1E7A46] focus:border-transparent"
                         placeholder="ion@email.com" />
                     </div>
                     <div>
-                      <label className="block text-sm font-medium mb-1.5" style={{ color: '#12372A' }}>Telefon</label>
-                      <input type="tel" name="phone" autoComplete="tel" value={form.phone} onChange={handleChange}
+                      <label htmlFor="f-phone" className="block text-sm font-medium mb-1.5" style={{ color: '#12372A' }}>Telefon</label>
+                      <input type="tel" id="f-phone" name="phone" maxLength={30} autoComplete="tel" value={form.phone} onChange={handleChange}
                         className="w-full px-4 py-3 rounded-lg border border-primary/20 bg-white text-base focus:outline-none focus:ring-2 focus:ring-[#1E7A46] focus:border-transparent"
                         placeholder="0740 000 000" />
                     </div>
                   </div>
                   <div>
-                    <label className="block text-sm font-medium mb-1.5" style={{ color: '#12372A' }}>Pentru ce serviciu?</label>
-                    <select name="service" value={form.service} onChange={handleChange}
+                    <label htmlFor="f-service" className="block text-sm font-medium mb-1.5" style={{ color: '#12372A' }}>Pentru ce serviciu?</label>
+                    <select id="f-service" name="service" value={form.service} onChange={handleChange}
                       className="w-full px-4 py-3 rounded-lg border border-primary/20 bg-white text-base focus:outline-none focus:ring-2 focus:ring-[#1E7A46] focus:border-transparent">
                       <option value="">Alege un serviciu</option>
                       {SERVICES.map(({ id, title }) => <option key={id} value={id}>{title}</option>)}
@@ -148,13 +177,13 @@ export default function Contact() {
                     </select>
                   </div>
                   <div>
-                    <label className="block text-sm font-medium mb-1.5" style={{ color: '#12372A' }}>Mesaj</label>
-                    <textarea name="message" value={form.message} onChange={handleChange} rows={4}
+                    <label htmlFor="f-message" className="block text-sm font-medium mb-1.5" style={{ color: '#12372A' }}>Mesaj</label>
+                    <textarea id="f-message" name="message" maxLength={3000} value={form.message} onChange={handleChange} rows={4}
                       className="w-full px-4 py-3 rounded-lg border border-primary/20 bg-white text-base focus:outline-none focus:ring-2 focus:ring-[#1E7A46] focus:border-transparent resize-none"
                       placeholder="De exemplu: curățenie după renovare, apartament cu 2 camere, în Mănăștur" />
                   </div>
                   {error && <p role="alert" className="text-sm text-red-600">{error}</p>}
-                  <button type="submit" disabled={loading}
+                  <button type="submit" disabled={loading || !ready}
                     className="w-full flex items-center justify-center gap-2 py-4 rounded-full font-semibold text-white transition-all hover:brightness-110 disabled:opacity-70"
                     style={{ backgroundColor: '#1E7A46' }}>
                     {loading
@@ -169,6 +198,7 @@ export default function Contact() {
                     {' '}și{' '}
                     <a href="/politica-confidentialitate" target="_blank" rel="noopener" className="text-primary underline underline-offset-4 hover:text-accent">politica de confidențialitate</a>.
                   </p>
+                  <noscript><p className="text-sm">Formularul are nevoie de JavaScript. Ne poți suna la 0747 075 974.</p></noscript>
                 </form>
               )}
             </div>

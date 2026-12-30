@@ -49,6 +49,10 @@ export const PAGE_META: Record<string, PageMeta> = {
     title: 'Termeni și condiții | PWSG Group',
     description: 'Termenii și condițiile de utilizare a site-ului și a serviciilor PWSG Group din Cluj-Napoca.',
   },
+  '/politica-cookies': {
+    title: 'Politica de cookies | PWSG Group',
+    description: 'Site-ul PWSG Group folosește doar cookie-uri tehnice, fără statistici sau reclame. Vezi care sunt, cât durează și cum le ștergi.',
+  },
   '/politica-confidentialitate': {
     title: 'Politica de confidențialitate | PWSG Group',
     description: 'Află ce date personale colectează PWSG Group, în ce scop le folosește și ce drepturi ai conform GDPR.',

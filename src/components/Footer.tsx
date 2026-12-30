@@ -84,6 +84,7 @@ export default function Footer() {
           <p>© {new Date().getFullYear()} PWSG Group. Toate drepturile rezervate.</p>
           <div className="flex flex-wrap gap-x-6 gap-y-2">
             <Link to="/politica-confidentialitate" className="inline-block py-1.5 hover:text-lime transition-colors duration-300">Politica de confidențialitate</Link>
+            <Link to="/politica-cookies" className="inline-block py-1.5 hover:text-lime transition-colors duration-300">Politica de cookies</Link>
             <Link to="/termeni-si-conditii" className="inline-block py-1.5 hover:text-lime transition-colors duration-300">Termeni și condiții</Link>
           </div>
         </div>

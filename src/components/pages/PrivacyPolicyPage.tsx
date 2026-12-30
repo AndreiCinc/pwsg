@@ -1,9 +1,10 @@
-import { ChevronRight, Shield, Lock, FileText, AlertCircle, Cookie, Eye, Database, Users, Zap, Clock, Phone } from 'lucide-react';
+import { ChevronRight, Shield, Lock, FileText, AlertCircle, Cookie, Database, Users, Zap, Clock, Phone } from 'lucide-react';
 import { Link } from 'react-router';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { motion } from 'framer-motion';
 import { useState } from 'react';
+import { ADDRESS, COMPANY, EMAIL } from '@/lib/contact';
 
 export default function PrivacyPolicyPage() {
   const [expandedSection, setExpandedSection] = useState<string | null>('intro');
@@ -11,573 +12,103 @@ export default function PrivacyPolicyPage() {
   const sections = [
     {
       id: 'intro',
-      title: '1. Introducere și scop',
+      title: '1. Cine răspunde de datele tale',
       icon: FileText,
-      content: `Această Politică de Confidențialitate (denumită în continuare "Politica") descrie modul în care PWSG Group ("Compania", "noi", "nostru") colectează, utilizează, stochează și protejează datele personale ale clienților, vizitatorilor și altor persoane care interacționează cu serviciile noastre.
+      content: `PWSG Group este numele sub care lucrează ${COMPANY.legalName}, CUI ${COMPANY.cui}, Nr. Reg. Com. ${COMPANY.regCom}, cu sediul în ${COMPANY.registeredOffice}. Firma este operatorul datelor tale personale.
 
-Suntem angajați să protejezi confidențialitatea și securitatea datelor tale personale. Această politică explică practicile noastre de confidențialitate și drepturile tale conform Regulamentului General privind Protecția Datelor (GDPR) și legislației române aplicabile.
-
-Prin utilizarea site-ului nostru și a serviciilor noastre, consimți la colectarea și utilizarea datelor personale conform acestei politici.`
+Pentru orice întrebare despre date ne poți scrie la ${EMAIL} sau la adresa ${ADDRESS}.`
     },
     {
       id: 'data-collection',
-      title: '2. Datele personale pe care le colectăm',
+      title: '2. Ce date primim',
       icon: Database,
-      content: `Colectăm următoarele categorii de date personale:
+      content: `Prin formular:
+• Numele și prenumele
+• Telefonul sau adresa de email
+• Serviciul care te interesează și ce ne scrii în mesaj
 
-A. INFORMAȚII DE IDENTIFICARE:
-• Nume complet
-• Adresă de email
-• Număr de telefon
-• Adresa proprietății
-• Informații despre proprietate (tip, dimensiune, locație)
+Când ne suni sau ne scrii pe WhatsApp:
+• Numărul tău, ce ne spui și pozele pe care ni le trimiți
 
-B. INFORMAȚII DE CONTACT:
-• Adresă poștală
-• Numere de telefon suplimentare
-• Preferințe de comunicare
+Dacă lucrăm împreună:
+• Adresa la care venim și datele necesare pentru contract și factură
 
-C. INFORMAȚII FINANCIARE:
-• Date bancare pentru plăți
-• Informații despre facturare
-• Istoricul tranzacțiilor
-
-D. INFORMAȚII TEHNICE:
-• Adresa IP
-• Tipul și versiunea browserului
-• Sistemul de operare
-• Pagini vizitate și timp petrecut
-• Referrer-ul paginii
-
-E. INFORMAȚII DESPRE UTILIZARE:
-• Serviciile solicitate
-• Data și ora accesării
-• Interacțiuni cu site-ul nostru
-
-F. INFORMAȚII SUPLIMENTARE:
-• Fotografii ale proprietății (dacă sunt furnizate)
-• Documente relevante pentru servicii
-• Comunicări și corespondență`
+Când intri pe site:
+• Date tehnice, cum sunt adresa IP și tipul browserului, prelucrate de platforma Wix pentru siguranță și funcționare`
     },
     {
       id: 'data-usage',
-      title: '3. Cum utilizăm datele tale',
+      title: '3. La ce le folosim',
       icon: Zap,
-      content: `Utilizăm datele personale colectate pentru următoarele scopuri:
+      content: `• Ca să îți răspundem și să îți facem o ofertă
+• Ca să stabilim și să facem lucrarea
+• Ca să emitem facturi și să respectăm obligațiile legale
+• Ca să ținem site-ul în siguranță
 
-A. PRESTAREA SERVICIILOR:
-• Furnizarea serviciilor de management al proprietăților
-• Comunicare cu privire la serviciile contractate
-• Facturare și procesare plăți
-• Gestionarea contractelor și acordurilor
-
-B. COMUNICARE:
-• Răspunsuri la întrebări și solicitări
-• Notificări despre schimbări în servicii
-• Actualizări importante și informații de urgență
-• Suport pentru clienți
-
-C. ÎMBUNĂTĂȚIRE SERVICII:
-• Analiza utilizării site-ului
-• Identificarea problemelor și îmbunătățiri
-• Dezvoltarea de noi servicii
-• Cercetare și statistici
-
-D. CONFORMITATE LEGALĂ:
-• Respectarea obligațiilor legale și reglementare
-• Prevenirea fraudei și abuzurilor
-• Protecția drepturilor și proprietății noastre
-• Rezolvarea litigiilor
-
-E. MARKETING (cu consimțământul tău):
-• Trimitere de newsletter și oferte speciale
-• Informații despre servicii noi
-• Sondaje și feedback
-
-F. SECURITATE:
-• Protecția împotriva accesului neautorizat
-• Detectarea și prevenirea activităților frauduloase
-• Asigurarea integrității sistemelor`
+Nu îți trimitem newsletter, nu facem reclame pe baza datelor tale și nu luăm decizii automate despre tine.`
     },
     {
       id: 'legal-basis',
-      title: '4. Baza legală pentru prelucrare',
-      icon: Shield,
-      content: `Prelucrăm datele tale personale pe baza următoarelor baze legale conform GDPR:
-
-A. EXECUTAREA CONTRACTULUI:
-• Datele necesare pentru prestarea serviciilor contractate
-• Informații de facturare și plată
-
-B. OBLIGAȚII LEGALE:
-• Conformitate cu legislația fiscală și contabilă
-• Obligații de raportare la autorități
-• Prevenirea fraudei și criminalității
-
-C. INTERESE LEGITIME:
-• Îmbunătățirea serviciilor și site-ului
-• Comunicare cu clienții
-• Protecția drepturilor și proprietății noastre
-• Analiza și statistici
-
-D. CONSIMȚĂMÂNT:
-• Marketing și comunicări promiționale
-• Utilizarea cookie-urilor non-esențiale
-• Fotografii și materiale promiționale
-
-E. INTERES PUBLIC:
-• Respectarea reglementărilor de sănătate și siguranță
-• Conformitate cu cerințele autorităților`
+      title: '4. De ce avem dreptul să le folosim',
+      icon: Lock,
+      content: `• Pentru ofertă și lucrare: sunt pași ceruți de tine înainte de contract și executarea contractului (art. 6 alin. 1 lit. b din GDPR)
+• Pentru facturi și acte: obligație legală (lit. c)
+• Pentru siguranța site-ului și apărarea drepturilor noastre: interes legitim (lit. f)`
     },
     {
       id: 'cookies',
-      title: '5. Politica privind cookie-urile',
+      title: '5. Cookie-uri',
       icon: Cookie,
-      content: `A. CE SUNT COOKIE-URILE?
+      content: `Site-ul folosește doar cookie-uri tehnice, puse de platforma Wix. Nu avem cookie-uri de statistică, de publicitate sau de rețele sociale.
 
-Cookie-urile sunt fișiere mici de text stocate pe dispozitivul tău care conțin informații despre navigarea ta. Acestea ajută site-urile să-și amintească preferințele și să ofere o experiență mai bună.
-
-B. TIPURILE DE COOKIE-URI PE CARE LE UTILIZĂM:
-
-1. COOKIE-URI ESENȚIALE (Necesare):
-• Autentificare și securitate
-• Preferințe de limbă și regiune
-• Funcționalități de bază ale site-ului
-• Protecția împotriva CSRF
-• Stare sesiune
-Status: Activate automat, nu pot fi dezactivate
-Durata: Sesiune sau până la 1 an
-
-2. COOKIE-URI DE PERFORMANȚĂ:
-• Google Analytics - pentru analiza traficului
-• Măsurarea performanței site-ului
-• Identificarea problemelor tehnice
-• Optimizarea vitezei de încărcare
-Status: Necesită consimțământ
-Durata: Până la 2 ani
-
-3. COOKIE-URI DE FUNCȚIONALITATE:
-• Memorarea preferințelor utilizatorului
-• Personalizarea conținutului
-• Salvarea setărilor
-Status: Necesită consimțământ
-Durata: Până la 1 an
-
-4. COOKIE-URI DE MARKETING:
-• Publicitate direcționată
-• Urmărirea conversiilor
-• Retargeting pe rețele sociale
-• Analiza comportamentului utilizatorului
-Status: Necesită consimțământ explicit
-Durata: Până la 2 ani
-
-5. COOKIE-URI DE TERȚI:
-• Google Ads
-• Facebook Pixel
-• LinkedIn Insights
-• Alte servicii de marketing
-Status: Necesită consimțământ
-Durata: Variază
-
-C. COOKIE-URI SPECIFICE UTILIZATE:
-
-Cookie-uri Esențiale:
-• _session_id - Identificator sesiune
-• _csrf_token - Protecție CSRF
-• language_preference - Preferință limbă
-• user_preferences - Setări utilizator
-
-Cookie-uri Analytics:
-• _ga - Google Analytics ID
-• _gid - Google Analytics sesiune
-• _gat - Google Analytics throttle
-
-Cookie-uri Marketing:
-• fbp - Facebook Pixel
-• _fbp - Facebook Business ID
-• li_buid - LinkedIn Business ID
-
-D. CONSIMȚĂMÂNT PENTRU COOKIE-URI:
-
-La prima vizită, vei vedea o banner de consimțământ pentru cookie-uri. Poți:
-• Accepta toate cookie-urile
-• Refuza cookie-urile non-esențiale
-• Personaliza preferințele tale
-• Modifica alegerea oricând din setări
-
-E. DEZACTIVAREA COOKIE-URILOR:
-
-Poți controla cookie-urile prin:
-• Setările browserului tău
-• Panoul de preferințe de pe site-ul nostru
-• Servicii de opt-out pentru publicitate
-
-Dezactivarea cookie-urilor poate afecta funcționalitatea site-ului.
-
-F. COOKIE-URI TERȚI:
-
-Utilizăm servicii terțe care pot stabili propriile cookie-uri:
-• Google Analytics - https://policies.google.com/privacy
-• Facebook - https://www.facebook.com/policies/cookies/
-• LinkedIn - https://www.linkedin.com/legal/cookie-policy
-
-G. DURATA STOCĂRII:
-
-• Cookie-uri de sesiune: Șterse la închiderea browserului
-• Cookie-uri persistente: Șterse după perioada specificată
-• Poți șterge manual cookie-urile oricând
-
-H. DREPTURI PRIVIND COOKIE-URILE:
-
-• Dreptul de a fi informat despre utilizarea cookie-urilor
-• Dreptul de a consimți înainte de plasarea cookie-urilor
-• Dreptul de a refuza cookie-urile non-esențiale
-• Dreptul de a-ți retrage consimțământul oricând`
+Lista completă și cum le ștergi sunt în pagina „Politica de cookies”, din josul site-ului.`
     },
     {
       id: 'data-sharing',
-      title: '6. Partajarea datelor',
+      title: '6. Cine mai are acces la ele',
       icon: Users,
-      content: `A. CU CINE PARTAJĂM DATELE TALE:
+      content: `• Wix, platforma care găzduiește site-ul și păstrează cererile din formular
+• WhatsApp, dacă alegi să ne scrii acolo
+• Contabilitatea și furnizorii de care avem nevoie pentru lucrare, doar cu datele necesare
+• Autoritățile, când legea ne obligă
 
-1. FURNIZORI DE SERVICII:
-• Procesatori de plăți
-• Furnizori de hosting
-• Servicii de email marketing
-• Platforme de analiză
-• Servicii cloud
-
-2. PARTENERI COMERCIALI:
-• Furnizori de servicii complementare
-• Platforme de rezervare (Airbnb, Booking.com)
-• Servicii de curățenie și întreținere
-
-3. AUTORITĂȚI LEGALE:
-• Dacă este necesar conform legii
-• Pentru protecția drepturilor noastre
-• La cererea autorităților competente
-
-4. ALTE ENTITĂȚI:
-• În caz de fuziune sau achiziție
-• Cu consimțământul tău explicit
-• Pentru scopuri de cercetare (anonimizate)
-
-B. PROTECȚIA DATELOR PARTAJATE:
-
-• Contracte de prelucrare a datelor cu toți partenerii
-• Standarde de securitate echivalente
-• Restricții privind utilizarea datelor
-• Obligații de confidențialitate
-
-C. TRANSFER INTERNAȚIONAL:
-
-• Datele pot fi transferate în UE/SEE
-• Transfer în afara UE numai cu mecanisme de protecție
-• Clauze contractuale standard
-• Decizii de adecvare
-
-D. NU VINDEM DATELE:
-
-• Nu vândem datele personale ale clienților
-• Nu partajăm pentru scop comercial direct
-• Utilizare doar conform acestei politici`
+Nu vindem datele tale. Wix și WhatsApp pot prelucra date și în afara Uniunii Europene, cu garanțiile descrise în politicile lor:
+• https://www.wix.com/about/privacy
+• https://www.whatsapp.com/legal/privacy-policy-eea`
     },
     {
-      id: 'data-security',
-      title: '7. Securitatea datelor',
-      icon: Lock,
-      content: `A. MĂSURI DE SECURITATE:
-
-1. CRIPTARE:
-• SSL/TLS pentru transmisie de date
-• Criptare end-to-end pentru informații sensibile
-• Criptare a datelor în repaus
-
-2. CONTROL ACCES:
-• Autentificare cu parolă puternică
-• Autentificare multi-factor
-• Acces restricționat la personal autorizat
-• Roluri și permisiuni granulare
-
-3. MONITORIZARE:
-• Monitorizare continuă a sistemelor
-• Detectare anomalii
-• Jurnalizare activităților
-• Alertări de securitate
-
-4. BACKUP ȘI RECUPERARE:
-• Backup regulat al datelor
-• Teste de recuperare
-• Planuri de continuitate
-• Redundanță sistemelor
-
-5. PROTECȚIA FIZICĂ:
-• Acces restricționat la servere
-• Camere de supraveghere
-• Sisteme de alarmă
-• Protecție împotriva dezastrelor
-
-B. RESPONSABILITĂȚI ALE UTILIZATORULUI:
-
-• Păstrarea parolei în secret
-• Logout după utilizare
-• Raportarea accesului neautorizat
-• Actualizarea informațiilor de contact
-
-C. LIMITĂRI:
-
-• Nicio metodă de transmisie este 100% sigură
-• Responsabilitate limitată pentru breșe de securitate
-• Notificare în caz de incident de securitate
-
-D. INCIDENTE DE SECURITATE:
-
-• Investigare imediată
-• Notificare autorităților dacă este necesar
-• Comunicare cu utilizatorii afectați
-• Măsuri corective`
-    },
-    {
-      id: 'user-rights',
-      title: '8. Drepturile tale conform GDPR',
-      icon: Eye,
-      content: `Conform Regulamentului General privind Protecția Datelor (GDPR), ai următoarele drepturi:
-
-A. DREPTUL DE ACCES:
-• Dreptul de a ști ce date personale deții
-• Copie a datelor în format ușor de utilizat
-• Informații despre prelucrare
-• Cerere: contact@pwsg-group.ro
-
-B. DREPTUL DE RECTIFICARE:
-• Corectarea datelor inexacte
-• Completarea datelor incomplete
-• Actualizare informații de contact
-• Cerere: contact@pwsg-group.ro
-
-C. DREPTUL LA ȘTERGERE:
-• Ștergerea datelor în anumite condiții
-• "Dreptul de a fi uitat"
-• Excepții pentru obligații legale
-• Cerere: contact@pwsg-group.ro
-
-D. DREPTUL DE RESTRICȚIE:
-• Limitarea prelucrării datelor
-• Suspendarea utilizării temporare
-• Păstrarea datelor fără prelucrare
-• Cerere: contact@pwsg-group.ro
-
-E. DREPTUL LA PORTABILITATE:
-• Primirea datelor în format structurat
-• Transfer la alt responsabil
-• Datele în format machine-readable
-• Cerere: contact@pwsg-group.ro
-
-F. DREPTUL DE OPOZIȚIE:
-• Refuzul prelucrării pentru marketing
-• Opoziție la profilare
-• Opoziție la scopuri de cercetare
-• Cerere: contact@pwsg-group.ro
-
-G. DREPTURI PRIVIND DECIZIILE AUTOMATIZATE:
-• Dreptul de a nu fi supus deciziilor automate
-• Intervenție umană
-• Explicații privind deciziile
-• Cerere: contact@pwsg-group.ro
-
-H. RETRAGEREA CONSIMȚĂMÂNTULUI:
-• Retragere oricând
-• Fără penalizări
-• Ușor de realizat
-• Cerere: contact@pwsg-group.ro
-
-I. DEPUNEREA UNEI PLÂNGERI:
-• Dreptul de a depune plângere la autoritatea de protecție
-• Autoritatea Națională de Supraveghere a Prelucrării Datelor cu Caracter Personal (ANSPDCP)
-• Fără a afecta alte căi de atac
-
-J. EXERCITAREA DREPTURILOR:
-
-Pentru a-ți exercita drepturile:
-• Trimite o cerere scrisă la: contact@pwsg-group.ro
-• Include: nume, email, descrierea cererii
-• Răspuns în termen de 30 de zile
-• Extensie cu 60 de zile dacă necesar
-• Fără taxe în general`
-    },
-    {
-      id: 'data-retention',
-      title: '9. Retenția datelor',
+      id: 'retention',
+      title: '7. Cât timp le păstrăm',
       icon: Clock,
-      content: `A. PERIOADELE DE RETENȚIE:
-
-1. DATELE CLIENȚILOR ACTIVI:
-• Păstrate pe toată durata contractului
-• Minimum 1 an după rezilierea contractului
-• Conform obligațiilor fiscale (7 ani)
-
-2. DATELE CLIENȚILOR INACTIVI:
-• Păstrate 3 ani după ultima interacțiune
-• Ștergere după notificare și consimțământ
-• Excepții pentru obligații legale
-
-3. DATELE FINANCIARE:
-• Păstrate 7 ani conform legislației fiscale
-• Arhivare după 3 ani
-• Ștergere după expirarea termenului
-
-4. DATELE TEHNICE:
-• Log-uri: 90 de zile
-• Cookie-uri: Conform duratei specificate
-• Backup-uri: 30 de zile
-
-5. DATELE DE MARKETING:
-• Păstrate până la retragerea consimțământului
-• Ștergere la cerere
-• Ștergere automată după 2 ani de inactivitate
-
-B. CRITERII DE ȘTERGERE:
-
-• Scopul pentru care au fost colectate nu mai este relevant
-• Consimțământul a fost retras
-• Opoziție la prelucrare
-• Încălcarea obligațiilor legale
-• Cerere de ștergere de la utilizator
-
-C. ȘTERGERE SECURIZATĂ:
-
-• Ștergere ireversibilă
-• Suprascrierea datelor
-• Distrugerea suporturilor fizice
-• Certificare de ștergere
-
-D. EXCEPȚII LA ȘTERGERE:
-
-• Obligații legale și fiscale
-• Litigii în curs
-• Prevenirea fraudei
-• Interese legitime
-• Consimț de la utilizator`
+      content: `• Cererile care nu ajung la o lucrare: cât e nevoie ca să îți răspundem și să lămurim oferta, apoi le ștergem
+• Datele din contracte și facturi: cât cere legea contabilă
+• Oricând ne poți cere să ștergem ce nu suntem obligați să păstrăm`
     },
     {
-      id: 'contact',
-      title: '10. Contact și responsabil cu protecția datelor',
-      icon: AlertCircle,
-      content: `A. RESPONSABIL CU PROTECȚIA DATELOR (DPO):
-
-Dacă ai întrebări privind protecția datelor sau această politică:
-
-Email: contact@pwsg-group.ro
-Telefon: 0747 075 974
-Adresă: Str. Bulgarilor 10, Cluj-Napoca
-
-B. RESPONSABIL DE PRELUCRARE:
-
-PWSG Group
-Str. Bulgarilor 10, Cluj-Napoca
-Email: contact@pwsg-group.ro
-Telefon: 0747 075 974
-
-C. EXERCITAREA DREPTURILOR:
-
-Pentru a-ți exercita drepturile GDPR:
-• Trimite cerere la: contact@pwsg-group.ro
-• Include: nume, email, tip de cerere
-• Răspuns în termen de 30 de zile
-
-D. DEPUNEREA PLÂNGERILOR:
-
-Autoritatea Națională de Supraveghere a Prelucrării Datelor cu Caracter Personal (ANSPDCP)
-Adresă: Bd. Gheorghe Magheru nr. 28-30, sector 1, București
-Email: anspdcp@dataprotection.ro
-Telefon: +40 21 308 34 00
-Website: www.dataprotection.ro
-
-E. ACTUALIZĂRI ALE POLITICII:
-
-• Politica este actualizată periodic
-• Notificare despre schimbări importante
-• Versiunea curentă: 10 iunie 2026
-• Arhiva versiunilor anterioare disponibilă la cerere
-
-F. TIMP DE RĂSPUNS:
-
-• Răspunsuri la întrebări: 24-48 de ore
-• Răspunsuri la cereri GDPR: 30 de zile
-• Urgențe: Contact imediat`
-    },
-    {
-      id: 'third-party',
-      title: '11. Servicii și linkuri terțe',
-      icon: Users,
-      content: `A. SERVICII TERȚE INTEGRATE:
-
-1. GOOGLE ANALYTICS:
-• Colectează date despre utilizare
-• Politica de confidențialitate: https://policies.google.com/privacy
-• Poți dezactiva: https://tools.google.com/dlpage/gaoptout
-
-2. FACEBOOK PIXEL:
-• Urmărire conversii
-• Retargeting publicitar
-• Politica: https://www.facebook.com/policies/cookies/
-
-3. LINKEDIN INSIGHTS:
-• Analiza comportamentului
-• Publicitate direcționată
-• Politica: https://www.linkedin.com/legal/cookie-policy
-
-4. STRIPE / PAYPAL (Procesare plăți):
-• Prelucrare plăți securizate
-• Politica: https://stripe.com/privacy
-
-B. LINKURI EXTERNE:
-
-• Site-ul nostru poate conține linkuri la site-uri terțe
-• Nu suntem responsabili pentru politicile lor
-• Citește politica de confidențialitate a fiecărui site
-• Acces pe propria ta răspundere
-
-C. REȚELE SOCIALE:
-
-• Linkuri la profilurile noastre pe rețele sociale
-• Politici separate pentru fiecare platformă
-• Datele tale sunt supuse politicilor lor
-
-D. PROTECȚIA DATELOR:
-
-• Verificare standarde de securitate ale partenerilor
-• Contracte de prelucrare a datelor
-• Audit periodic al conformității
-• Notificare în caz de breșă`
-    },
-    {
-      id: 'children',
-      title: '12. Protecția copiilor',
+      id: 'rights',
+      title: '8. Ce drepturi ai',
       icon: Shield,
-      content: `A. VÂRSTA MINIMĂ:
+      content: `Poți să ne ceri:
+• Să vezi ce date avem despre tine
+• Să le corectăm sau să le ștergem
+• Să limităm folosirea lor sau să te opui
+• Să ți le dăm într-un format pe care îl poți folosi în altă parte
 
-• Serviciile noastre sunt destinate adulților
-• Vârsta minimă: 18 ani
-• Părinții pot contacta pentru ștergere date
-
-B. DATELE COPIILOR:
-
-• Nu colectăm intenționat date de la copii
-• Dacă descoperim colectare accidentală, ștergem imediat
-• Părinții pot cere ștergere
-
-C. CONSIMȚĂMÂNT PARENTAL:
-
-• Pentru copii sub 18 ani, consimțământ parental necesar
-• Verificare vârstă la înregistrare
-• Contactare părinților dacă necesar
-
-D. CONTACT:
-
-• Raportează colectare de date de copii la: contact@pwsg-group.ro
-• Ștergere imediată
-• Investigare și măsuri corective`
+Scrie-ne la ${EMAIL}. Îți răspundem în cel mult o lună.`
+    },
+    {
+      id: 'complaint',
+      title: '9. Unde poți face plângere',
+      icon: AlertCircle,
+      content: `Dacă nu ești mulțumit de răspuns, te poți adresa Autorității Naționale de Supraveghere a Prelucrării Datelor cu Caracter Personal (ANSPDCP):
+• Site: www.dataprotection.ro
+• Telefon: +40 318 059 211 sau +40 318 059 212`
+    },
+    {
+      id: 'changes',
+      title: '10. Modificări',
+      icon: FileText,
+      content: `Dacă schimbăm ceva important, actualizăm pagina și data de mai sus. Dacă vom adăuga vreodată statistici sau reclame, îți cerem acordul înainte.`
     }
   ];
 
@@ -624,7 +155,7 @@ D. CONTACT:
                 Aici găsești ce date colectăm, de ce și cum folosim cookie-urile.
               </p>
               <p className="text-sm text-foreground/50 font-paragraph">
-                Ultima actualizare: 10 iunie 2026
+                Ultima actualizare: 30 decembrie 2026
               </p>
             </motion.div>
           </div>
@@ -686,6 +217,7 @@ D. CONTACT:
                     className="scroll-mt-24"
                   >
                     <button
+                      aria-expanded={isExpanded}
                       onClick={() =>
                         setExpandedSection(
                           expandedSection === section.id ? null : section.id
@@ -741,10 +273,10 @@ D. CONTACT:
                     Notă importantă
                   </h3>
                   <p className="font-paragraph text-foreground/80 leading-relaxed mb-4">
-                    Această Politică de Confidențialitate este valabilă pentru toate serviciile oferite de PWSG Group și pentru site-ul nostru. Prin utilizarea serviciilor noastre, confirmați că ați citit și acceptat integral această politică. Dacă aveți întrebări sau nelămuriri, vă rugăm să ne contactați înainte de a utiliza serviciile.
+                    Politica se aplică site-ului și cererilor pe care ni le trimiți prin formular, telefon sau WhatsApp. Dacă ceva nu e clar, întreabă-ne înainte să ne trimiți date.
                   </p>
                   <p className="font-paragraph text-sm text-foreground/60 p-4 bg-secondary/50 rounded-lg">
-                    ✓ Versiunea curentă a acestei politici a intrat în vigoare pe 10 iunie 2026 și va rămâne valabilă până la o nouă actualizare. Modificările importante vor fi comunicate prin email.
+                    ✓ Versiunea curentă a acestei politici a intrat în vigoare pe 30 decembrie 2026 și va rămâne valabilă până la o nouă actualizare. Modificările importante vor fi comunicate prin email.
                   </p>
                 </div>
               </div>

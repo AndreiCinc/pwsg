@@ -88,7 +88,7 @@ Răspunderea noastră totală nu va depăși valoarea serviciilor plătite în u
       title: '7. Confidențialitate și protecția datelor',
       icon: Lock,
       content: `• Informațiile personale ale clienților sunt protejate conform GDPR
-• Nu vom divulga informații despre proprietate sau clienți terților
+• Dăm date mai departe doar celor de care avem nevoie ca să lucrăm sau când o cere legea, conform Politicii de confidențialitate
 • Datele sunt stocate în siguranță și accesate doar de personalul autorizat
 • Clienții au dreptul de acces, rectificare și ștergere a datelor personale
 • Pentru mai multe detalii, consultați Politica noastră de Confidențialitate`
