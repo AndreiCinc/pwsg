@@ -47,7 +47,6 @@ export default defineConfig({
       include: [
         'react',
         'react-dom',
-        'react-dom/client',
         'zustand',
         'framer-motion',
         'date-fns',

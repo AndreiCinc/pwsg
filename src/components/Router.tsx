@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { MemberProvider } from '@/integrations';
-import { createBrowserRouter, createMemoryRouter, Navigate, Outlet, RouterProvider, useLocation } from 'react-router-dom';
+import { createBrowserRouter, createMemoryRouter, Navigate, Outlet, RouterProvider, useLocation } from 'react-router';
 import { ScrollToTop } from '@/lib/scroll-to-top';
 import { NOT_FOUND_META, normalizePath, PAGE_META } from '@/lib/seo';
 import ErrorPage from '@/integrations/errorHandlers/ErrorPage';

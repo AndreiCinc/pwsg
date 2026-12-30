@@ -6,7 +6,7 @@ import ServiceArt from '@/components/ServiceArt';
 import { quoteLink } from '@/lib/contact';
 import { SERVICES } from '@/lib/services';
 import { ArrowUpRight, Star } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 
 const steps = [
   { title: 'Ne spui ce ai de făcut', desc: 'La telefon, pe WhatsApp sau prin formular. Câteva poze ajută mult.' },

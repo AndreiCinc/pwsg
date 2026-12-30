@@ -1,5 +1,5 @@
 import { ArrowUpRight, Check, Phone } from 'lucide-react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useParams } from 'react-router';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import Text from '@/components/Text';

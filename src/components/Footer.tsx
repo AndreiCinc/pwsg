@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 import { Mail, MapPin, Phone } from 'lucide-react';
 import Logo from '@/components/Logo';
 import { Image } from '@/components/ui/image';

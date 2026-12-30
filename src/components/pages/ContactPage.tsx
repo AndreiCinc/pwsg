@@ -1,6 +1,6 @@
 import { CheckCircle, Mail, MapPin, Phone, Send } from 'lucide-react';
 import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from 'react';
-import { useLocation, useSearchParams } from 'react-router-dom';
+import { useLocation, useSearchParams } from 'react-router';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import Text from '@/components/Text';

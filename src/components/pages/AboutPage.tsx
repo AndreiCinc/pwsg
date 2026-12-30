@@ -1,5 +1,5 @@
 import { ChevronRight } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 import Text from '@/components/Text';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';

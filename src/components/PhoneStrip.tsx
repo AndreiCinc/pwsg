@@ -1,5 +1,5 @@
 import { ArrowUpRight } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 import Text from '@/components/Text';
 import { PHONE_LIST, quoteLink } from '@/lib/contact';
 
