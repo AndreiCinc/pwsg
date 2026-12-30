@@ -3,6 +3,7 @@ import { SEO } from '@wix/seo/components';
 import { loadSEOTagsServiceConfig } from '@wix/seo/services';
 import AppRouter from "@/components/Router";
 import { logoImage } from "@/lib/services";
+import { newPathFor } from "@/lib/redirects";
 import { buildSeoTags, normalizePath, PAGE_META } from "@/lib/seo";
 import "@wix/wix-vibe-plugins/plugins-vars.css";
 import "@wix/wix-vibe-plugins/plugins-theme.css";
@@ -10,8 +11,9 @@ import "@/styles/global.css";
 
 const path = normalizePath(Astro.url.pathname);
 
-if (path === '/regim-hotelier') {
-  return Astro.redirect('/admin-airbnb', 301);
+const newPath = newPathFor(path);
+if (newPath) {
+  return Astro.redirect(newPath, 301);
 }
 if (!PAGE_META[path]) {
   Astro.response.status = 404;
